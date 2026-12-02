@@ -75,15 +75,19 @@
     "posterAlt": "Poster: Jazz Circuit Riders piano trio at JD's Stage Bistro, Saturday November 7, 5:30 to 7:30 PM. Jed Fritzemeier, Daniel Hicks and Jonathan Brown."
   },
   {
-    "date": "2027-01-01",
+    "date": "2026-12-31",
     "venue": "Luna Lux Lounge",
     "city": "Jackson, MI",
-    "time": "5 - 7 PM and 8 - 10 PM",
-    "note": "New Year’s Day — two sets, piano and bass. No cover; reservations recommended.",
+    "time": [
+      "5 – 7 PM",
+      "8 – 10 PM"
+    ],
+    "cover": "No cover",
+    "note": "New Year’s Eve — two sets, piano and bass. Reservations recommended.",
     "venueUrl": "https://www.lunaluxlounge.com/",
-    "poster": "assets/img/poster-2027-01-01.webp",
-    "posterAlt": "Poster: Jazz Circuit Riders at Luna Lux Lounge, Jackson, Michigan. Friday, January 1, 5 to 7 PM and 8 to 10 PM. Jed Fritzemeier and Daniel Hicks.",
     "address": "128 W Michigan Ave, Jackson, MI 49201",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Luna+Lux+Lounge%2C+128+W+Michigan+Ave%2C+Jackson%2C+MI+49201"
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Luna+Lux+Lounge%2C+128+W+Michigan+Ave%2C+Jackson%2C+MI+49201",
+    "poster": "assets/img/poster-2026-12-31.webp",
+    "posterAlt": "Poster: Jazz Circuit Riders at Luna Lux Lounge, Jackson, Michigan. Thursday, December 31, 5 to 7 PM and 8 to 10 PM. Jed Fritzemeier and Daniel Hicks."
   }
 ]

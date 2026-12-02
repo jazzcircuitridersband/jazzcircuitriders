@@ -116,7 +116,8 @@
   "image": "https://jazzcircuitriders.com/assets/img/trio.webp",
   "logo": "https://jazzcircuitriders.com/assets/img/logo-sm.webp",
   "sameAs": [
-    "https://www.facebook.com/jazzcircuitriders"
+    "https://www.facebook.com/jazzcircuitriders",
+    "https://www.instagram.com/jazzcircuitriders"
   ]
 }
 </script>
@@ -585,19 +586,6 @@ body{
      inside a sentence, so the inline exemption does not cover them. */
   padding-block:5px; }
 .show-venue a:hover{ color:var(--brass-lit); border-bottom-color:var(--brass-lit); }
-/* The street address, when a room is one nobody has been to. Same family
-   and colour as the city it sits under, so it reads as part of that line
-   rather than a third thing; underlined only on hover, because a row with
-   two permanent underlines looks like a form. */
-.show-addr{
-  display:block;
-  margin-top:3px;
-  font-family:var(--sans);
-  font-size:14px;
-  color:var(--steel);
-}
-.show-addr a{ color:inherit; text-decoration:none; border-bottom:1px solid rgba(141,160,182,.35); }
-.show-addr a:hover,.show-addr a:focus-visible{ color:var(--cream); border-bottom-color:currentColor; }
 .show-note{
   display:block;
   margin-top:5px;
@@ -747,6 +735,21 @@ body{
   color:var(--steel);
   margin-top:3px;
 }
+/* A street address, for a room nobody has been to yet. Set a notch ABOVE
+   the city it sits under: at a new venue the address is the thing being
+   read, not the thing being skimmed past. */
+.show-addr{
+  display:block;
+  margin-top:4px;
+  font-family:var(--sans);
+  font-size:15.5px;
+  line-height:1.35;
+  color:var(--cream);
+}
+.show-addr a{ color:var(--brass-lit); text-decoration:none;
+  border-bottom:1px solid rgba(201,146,46,.5); }
+.show-addr a:hover,
+.show-addr a:focus-visible{ color:var(--cream); border-bottom-color:currentColor; }
 .show-right{
   font-family:var(--mono);
   /* 14.5 cream, not 12 steel: the time is the second thing anyone decides on,
@@ -1034,23 +1037,54 @@ a:focus-visible, button:focus-visible{
   <section class="section" id="listen" aria-labelledby="listen-h">
     <span class="node" data-node aria-hidden="true"></span>
     <h2 class="section-head" id="listen-h"><span class="section-num">01</span> Listen</h2>
-    <p class="section-sub">Three of us on the recordings. Four of us on the video.</p>
+    <p class="section-sub">Three of us on the recordings. More of us on the videos.</p>
 
-    <!-- The quartet at JD's. Self-hosted rather than embedded: an embed pulls
-         a third-party player and its tracking into every page view, for the
-         sake of one 3MB file. preload="none" means this costs a visitor
-         nothing at all until they press play, so the page stays as fast as it
-         was. Black and white because every other photograph on this site is,
-         and because the room's stage wash is so blue that in colour the
-         players disappear into the curtain behind them. -->
+    <!-- Self-hosted rather than embedded: an embed pulls a third-party player
+         and its tracking into every page view, for the sake of one file each.
+         preload="none" means this costs a visitor nothing at all until they
+         press play, so the page stays as fast as it was.
+
+         Each clip opens black and white - which is what its poster frame is,
+         so the still sits with the photographs rather than against them -
+         holds for half a second, then comes up to full colour over two. The
+         colour arrives as something the visitor caused by pressing play.
+
+         The original clip here was desaturated throughout, on the reasoning
+         that the room's stage wash is so blue the players vanish into the
+         curtain. They do not - they vanish in a low-bitrate encode of a blue
+         room, which is a different problem and has a different fix. That
+         clip is gone: its source was never kept, so it could not be re-cut in
+         colour, and it was the same room and the same quartet as the October
+         date below it. Three dated clips, one per show, is also a straighter
+         thing to caption than three dated clips and one undated one. -->
     <figure class="live">
       <video class="live-video" controls preload="none" playsinline
-             poster="assets/img/video-poster.jpg" width="1280" height="720">
-        <source src="assets/video/jcr-live-jds.mp4" type="video/mp4">
+             poster="assets/img/poster-video-2026-11-07-jds.webp" width="1280" height="720">
+        <source src="assets/video/jcr-2026-11-07-jds.mp4" type="video/mp4">
         <p>Your browser can&rsquo;t play this clip.
-        <a href="assets/video/jcr-live-jds.mp4">Download it instead</a>.</p>
+        <a href="assets/video/jcr-2026-11-07-jds.mp4">Download it instead</a>.</p>
       </video>
-      <figcaption class="live-cap">The quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+      <figcaption class="live-cap">November 7, 2026 &mdash; the piano trio at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+    </figure>
+
+    <figure class="live">
+      <video class="live-video" controls preload="none" playsinline
+             poster="assets/img/poster-video-2026-11-06-jds.webp" width="1280" height="720">
+        <source src="assets/video/jcr-2026-11-06-jds.mp4" type="video/mp4">
+        <p>Your browser can&rsquo;t play this clip.
+        <a href="assets/video/jcr-2026-11-06-jds.mp4">Download it instead</a>.</p>
+      </video>
+      <figcaption class="live-cap">November 6, 2026 &mdash; the quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+    </figure>
+
+    <figure class="live">
+      <video class="live-video" controls preload="none" playsinline
+             poster="assets/img/poster-video-2026-10-03-jds.webp" width="1280" height="720">
+        <source src="assets/video/jcr-2026-10-03-jds.mp4" type="video/mp4">
+        <p>Your browser can&rsquo;t play this clip.
+        <a href="assets/video/jcr-2026-10-03-jds.mp4">Download it instead</a>.</p>
+      </video>
+      <figcaption class="live-cap">October 3, 2026 &mdash; the quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
     </figure>
 
     <ol class="tracks">
@@ -1306,6 +1340,7 @@ a:focus-visible, button:focus-visible{
     <div class="book-lines">
       <a class="book-line" href="mailto:booking@jazzcircuitriders.com">booking@jazzcircuitriders.com</a>
       <a class="book-line book-social" href="https://www.facebook.com/jazzcircuitriders" target="_blank" rel="me noopener noreferrer" aria-label="Jazz Circuit Riders on Facebook &ndash; opens in a new tab">facebook.com/jazzcircuitriders</a>
+      <a class="book-line book-social" href="https://www.instagram.com/jazzcircuitriders" target="_blank" rel="me noopener noreferrer" aria-label="Jazz Circuit Riders on Instagram &ndash; opens in a new tab">instagram.com/jazzcircuitriders</a>
     </div>
 
     <p class="book-note">Clubs, restaurants, receptions, private events and festivals. We travel.</p>
@@ -1577,6 +1612,9 @@ a:focus-visible, button:focus-visible{
               + esc(s.venue) + '</a>'
             : esc(s.venue)) +
           '<span class="show-city">' + esc(s.city) +
+          // A street address only when there is one. Linked when a map URL
+          // came with it, plain text when it did not - a wrong map pin is
+          // worse than no pin.
           (s.address
             ? '<span class="show-addr">' +
                 (s.mapUrl
