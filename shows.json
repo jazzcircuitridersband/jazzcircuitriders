@@ -55,7 +55,7 @@
     "venue": "JD's Stage Bistro",
     "city": "Chelsea, MI",
     "time": "5:30 - 7:30 PM",
-    "note": "Wine, Walk & Shop \u2014 night one, quartet.",
+    "note": "Wine, Walk & Shop — night one, quartet.",
     "venueUrl": "https://jdsstagebistro.com/",
     "link": "https://chelseamich.com/events/wine-walk-shop/",
     "linkText": "Wine, Walk & Shop",
@@ -67,11 +67,21 @@
     "venue": "JD's Stage Bistro",
     "city": "Chelsea, MI",
     "time": "5:30 - 7:30 PM",
-    "note": "Wine, Walk & Shop \u2014 night two, piano trio.",
+    "note": "Wine, Walk & Shop — night two, piano trio.",
     "venueUrl": "https://jdsstagebistro.com/",
     "link": "https://chelseamich.com/events/wine-walk-shop/",
     "linkText": "Wine, Walk & Shop",
     "poster": "assets/img/poster-2026-11-07.webp",
     "posterAlt": "Poster: Jazz Circuit Riders piano trio at JD's Stage Bistro, Saturday November 7, 5:30 to 7:30 PM. Jed Fritzemeier, Daniel Hicks and Jonathan Brown."
+  },
+  {
+    "date": "2027-01-01",
+    "venue": "Luna Lux Lounge",
+    "city": "Jackson, MI",
+    "time": "5 - 7 PM and 8 - 10 PM",
+    "note": "New Year’s Day — two sets, piano and bass. No cover; reservations recommended.",
+    "venueUrl": "https://www.lunaluxlounge.com/",
+    "poster": "assets/img/poster-2027-01-01.webp",
+    "posterAlt": "Poster: Jazz Circuit Riders at Luna Lux Lounge, Jackson, Michigan. Friday, January 1, 5 to 7 PM and 8 to 10 PM. Jed Fritzemeier and Daniel Hicks."
   }
 ]
