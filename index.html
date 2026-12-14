@@ -869,6 +869,9 @@ details.member > .member-line:focus-visible{
     gap:30px;
     align-items:start;
   }
+  /* A player whose photograph has not arrived yet. Without this the bio
+     drops into the 250px picture column and sets six words to a line. */
+  .member-detail.no-photo{ grid-template-columns:minmax(0, 1fr); }
 }
 .member-detail img{
   /* The source frames are four different shapes - 900x600 landscape, 800x1200
@@ -1318,6 +1321,38 @@ a:focus-visible, button:focus-visible{
               guitar, and tuba. He is a graduate of the <a href="https://smtd.umich.edu/" target="_blank" rel="noopener" aria-label="University of Michigan School of Music, Theatre &amp; Dance &ndash; opens in a new tab">University of Michigan&rsquo;s
               School of Music, Theater, and Dance</a>, but please don&rsquo;t ask him
               to act or pirouette.</p>
+            </div>
+          </div>
+        </details>
+        <details class="member" open>
+          <summary class="member-line">
+            <h4 class="member-name">Doug Horn</h4>
+            <span class="member-inst">Alto, Tenor &amp; Soprano Sax, Flute, Piccolo</span>
+          </summary>
+          <div class="member-detail">
+            <img src="assets/img/doug.webp" style="object-position:58% 18%" alt="Doug Horn playing tenor saxophone" width="800" height="934" loading="lazy" decoding="async">
+            <div class="member-bio">
+              <p>Forty-one years playing in Michigan and around the world &mdash;
+              bebop, swing, latin, blues and ballads. Alto, tenor and soprano saxes,
+              plus flute, alto flute and piccolo. Known for hard-swinging bebop and
+              for his ballads, with solos that tend to arrive laced with quotes from
+              other tunes. He has played with Dizzy Gillespie, Clark Terry, Phil
+              Woods and Marcus Belgrave, and been featured at the Detroit Montreux
+              Jazz Festival.</p>
+            </div>
+          </div>
+        </details>
+        <details class="member" open>
+          <summary class="member-line">
+            <h4 class="member-name">Tony Viviano</h4>
+            <span class="member-inst">Piano, Keys</span>
+          </summary>
+          <div class="member-detail">
+            <img src="assets/img/tony.webp" style="object-position:60% 30%" alt="Tony Viviano at a grand piano" width="500" height="500" loading="lazy" decoding="async">
+            <div class="member-bio">
+              <p>Pianist and composer out of Stockbridge. Twenty-five years
+              composing and performing full time &mdash; in the United States,
+              Europe and Asia &mdash; across a wide range of styles.</p>
             </div>
           </div>
         </details>
