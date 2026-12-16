@@ -12,7 +12,8 @@ the checks goes live in about two minutes. A commit that fails them doesn't.
 **The site**
 
 ```
-index.html              the entire site — styles and scripts are inside it
+index.html              the entire site — styles are inside it
+assets/js/main.js       the script. Kept in a file so the page can refuse inline script
 shows.json              the only file edited routinely
 404.html                shown when a URL doesn't exist
 assets/audio/           MP3s
@@ -84,6 +85,8 @@ Tap the file → **pencil icon** → edit → **Commit changes**. Works from a p
 Rules that matter:
 
 - Keys are **lowercase**. `date` must be `YYYY-MM-DD`.
+- Every link must start with **`https://`**. Anything else (including `http://`)
+  fails the check and isn't published; the page also refuses to turn it into a link.
 - A `poster` must be a **900 × 900 `.webp`** living in `assets/img/`. The
   page shows it at 300px and enlarges it in place when clicked — it never
   navigates away. The test suite fails the build if the size is wrong or
