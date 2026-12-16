@@ -44,13 +44,14 @@
 
   /* ============================================================
      2. AUDIO PLAYERS
-     Each track checks whether its file actually exists and removes itself
-     if it doesn't. Upload one song and one player appears. Upload three and
-     three appear. Nothing to edit in between.
+     Nothing loads until a track is played. When one ends the next one
+     starts, and the phone's lock screen gets play, pause and skip.
      ============================================================ */
   var tracks = Array.prototype.slice.call(document.querySelectorAll('.track'));
-  var current = null;
-  var finished = [];   // tracks played all the way through
+  var players = [];
+  var current = null;      // the player that is playing, or null
+  var finished = [];       // tracks heard all the way through
+  var session = ('mediaSession' in navigator) ? navigator.mediaSession : null;
 
   function fmt(seconds) {
     if (!isFinite(seconds) || seconds < 0) seconds = 0;
@@ -59,26 +60,31 @@
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
-  tracks.forEach(function (track) {
+  tracks.forEach(function (track, index) {
     var btn = track.querySelector('.track-btn');
     var bar = track.querySelector('.track-bar');
     var time = track.querySelector('.track-time');
     var src = track.getAttribute('data-src');
     var titleEl = track.querySelector('.track-title');
+    var subEl = track.querySelector('.track-sub');
     var label = titleEl ? titleEl.textContent.trim() : 'track';
+    var total = time ? time.textContent.replace(/^Duration\s*/, '').trim() : '';
     var seeking = false;
     var audio = null;
+    var player = {};
 
-    // Nothing is fetched until a play button is pressed. Creating Audio
-    // objects on load pulled 22MB of MP3 before anyone asked to hear a note,
-    // which starved the hero image and put Largest Contentful Paint at 52s.
+    function showTime(text) {
+      time.innerHTML = '<span class="sr-only">Duration </span>' + text;
+    }
+
     function build() {
       if (audio) return audio;
       audio = new Audio(src);
       audio.preload = 'auto';
 
       audio.addEventListener('loadedmetadata', function () {
-        time.textContent = fmt(audio.duration);
+        total = fmt(audio.duration);
+        if (audio.paused) showTime(total);
       });
 
       audio.addEventListener('timeupdate', function () {
@@ -86,27 +92,31 @@
         var pct = audio.currentTime / audio.duration * 100;
         bar.value = pct;
         bar.style.setProperty('--pct', pct + '%');
-        time.textContent = fmt(audio.duration - audio.currentTime);
+        showTime(fmt(audio.duration - audio.currentTime));
+        if (session && session.setPositionState && current === player) {
+          try {
+            session.setPositionState({ duration: audio.duration, position: audio.currentTime,
+                                       playbackRate: audio.playbackRate });
+          } catch (e) { /* some browsers reject this mid-load */ }
+        }
       });
 
       audio.addEventListener('ended', function () {
-        // Heard the whole thing? Note it. Five of five earns the encore.
         if (finished.indexOf(src) === -1) finished.push(src);
         if (finished.length === tracks.length) {
           var enc = document.getElementById('encore');
           if (enc) enc.hidden = false;
         }
-        track.classList.remove('playing');
-        bar.value = 0;
-        bar.style.setProperty('--pct', '0%');
-        btn.setAttribute('aria-label', 'Play ' + label);
-        audio.currentTime = 0;
+        reset();
         current = null;
+        var next = players[index + 1];
+        if (next) next.play();
+        else if (session) session.playbackState = 'none';
       });
 
       audio.addEventListener('error', function () {
         track.classList.remove('playing');
-        time.textContent = '\u2014';
+        showTime('—');
         btn.disabled = true;
         btn.setAttribute('aria-label', label + ' is unavailable');
       });
@@ -114,28 +124,68 @@
       return audio;
     }
 
-    btn.addEventListener('click', function () {
+    function reset() {
+      track.classList.remove('playing');
+      bar.value = 0;
+      bar.style.setProperty('--pct', '0%');
+      btn.setAttribute('aria-label', 'Play ' + label);
+      if (audio) audio.currentTime = 0;
+      showTime(total);
+    }
+
+    player.play = function (from) {
       var a = build();
-
-      if (current && current !== a) {
-        current.pause();
-        tracks.forEach(function (t) { t.classList.remove('playing'); });
-      }
-
-      if (a.paused) {
-        a.play().then(function () {
-          track.classList.add('playing');
-          btn.setAttribute('aria-label', 'Pause ' + label);
-          current = a;
-        }).catch(function () {
-          track.classList.remove('playing');
+      if (current && current !== player) current.stop();
+      if (typeof from === 'number') {
+        if (a.readyState >= 1) a.currentTime = from * a.duration;
+        else a.addEventListener('loadedmetadata', function once() {
+          a.removeEventListener('loadedmetadata', once);
+          a.currentTime = from * a.duration;
         });
-      } else {
-        a.pause();
-        track.classList.remove('playing');
-        btn.setAttribute('aria-label', 'Play ' + label);
-        current = null;
       }
+      a.play().then(function () {
+        track.classList.add('playing');
+        btn.setAttribute('aria-label', 'Pause ' + label);
+        current = player;
+        if (session) {
+          session.playbackState = 'playing';
+          if (window.MediaMetadata) {
+            session.metadata = new MediaMetadata({
+              title: label,
+              artist: 'Jazz Circuit Riders',
+              album: subEl ? subEl.textContent.trim() : ''
+            });
+          }
+        }
+      }).catch(function () {
+        track.classList.remove('playing');
+      });
+    };
+
+    player.pause = function () {
+      if (!audio) return;
+      audio.pause();
+      track.classList.remove('playing');
+      btn.setAttribute('aria-label', 'Play ' + label);
+      if (session) session.playbackState = 'paused';
+    };
+
+    player.stop = function () {
+      if (audio) audio.pause();
+      reset();
+      if (current === player) current = null;
+    };
+
+    player.seek = function (seconds) {
+      if (audio && audio.duration) audio.currentTime = Math.max(0, Math.min(seconds, audio.duration));
+    };
+
+    player.isPaused = function () { return !audio || audio.paused; };
+    players.push(player);
+
+    btn.addEventListener('click', function () {
+      if (current === player && !audio.paused) player.pause();
+      else player.play();
     });
 
     bar.addEventListener('input', function () {
@@ -144,9 +194,36 @@
     });
     bar.addEventListener('change', function () {
       seeking = false;
-      if (audio && audio.duration) audio.currentTime = (bar.value / 100) * audio.duration;
+      // Seeking a track that isn't playing yet starts it from that point.
+      if (current !== player || !audio) player.play(bar.value / 100);
+      else if (audio.duration) audio.currentTime = (bar.value / 100) * audio.duration;
     });
   });
+
+  // Lock-screen and headphone controls.
+  if (session) {
+    var on = function (action, fn) {
+      try { session.setActionHandler(action, fn); } catch (e) { /* unsupported action */ }
+    };
+    var at = function () { return current ? players.indexOf(current) : -1; };
+    on('play', function () { (current || players[0]).play(); });
+    on('pause', function () { if (current) current.pause(); });
+    on('nexttrack', function () { var i = at(); if (players[i + 1]) players[i + 1].play(); });
+    on('previoustrack', function () { var i = at(); if (i > 0) players[i - 1].play(); });
+    on('seekto', function (d) { if (current && d.seekTime != null) current.seek(d.seekTime); });
+  }
+
+  /* ---- more clips: posters load only when the drawer is opened ---- */
+  var more = document.querySelector('.more-clips');
+  if (more) {
+    more.addEventListener('toggle', function () {
+      if (!more.open) return;
+      Array.prototype.forEach.call(more.querySelectorAll('video[data-poster]'), function (v) {
+        v.poster = v.getAttribute('data-poster');
+        v.removeAttribute('data-poster');
+      });
+    });
+  }
 
   /* ============================================================
      3. SHOWS — read from shows.json, hide anything in the past
