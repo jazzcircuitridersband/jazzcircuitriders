@@ -450,21 +450,6 @@ body{
   border-radius:6px;
   background:var(--ink-2);
 }
-.more-clips{ margin:26px 0 0; }
-.more-clips > summary{
-  cursor:pointer;
-  list-style:none;
-  font-family:var(--mono);
-  font-size:12.5px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--brass-lit);
-  padding:12px 0;
-}
-.more-clips > summary::-webkit-details-marker{ display:none; }
-.more-clips > summary::after{ content:" +"; color:var(--brass); }
-.more-clips[open] > summary::after{ content:" \2212"; }
-.more-clips > summary:focus-visible{ outline:2px solid var(--brass-lit); outline-offset:4px; }
 .live-cap{
   color:var(--steel);
   font-size:14px;
@@ -1072,6 +1057,36 @@ a:focus-visible, button:focus-visible{
          colour, and it was the same room and the same quartet as the October
          date below it. Three dated clips, one per show, is also a straighter
          thing to caption than three dated clips and one undated one. -->
+    <figure class="live">
+      <video class="live-video" controls preload="none" playsinline
+             poster="assets/img/poster-video-2026-11-07-jds.webp" width="1280" height="720">
+        <source src="assets/video/jcr-2026-11-07-jds.mp4" type="video/mp4">
+        <p>Your browser can&rsquo;t play this clip.
+        <a href="assets/video/jcr-2026-11-07-jds.mp4">Download it instead</a>.</p>
+      </video>
+      <figcaption class="live-cap">November 7, 2026 &mdash; the piano trio at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+    </figure>
+
+    <figure class="live">
+      <video class="live-video" controls preload="none" playsinline
+             poster="assets/img/poster-video-2026-11-06-jds.webp" width="1280" height="720">
+        <source src="assets/video/jcr-2026-11-06-jds.mp4" type="video/mp4">
+        <p>Your browser can&rsquo;t play this clip.
+        <a href="assets/video/jcr-2026-11-06-jds.mp4">Download it instead</a>.</p>
+      </video>
+      <figcaption class="live-cap">November 6, 2026 &mdash; the quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+    </figure>
+
+    <figure class="live">
+      <video class="live-video" controls preload="none" playsinline
+             poster="assets/img/poster-video-2026-10-03-jds.webp" width="1280" height="720">
+        <source src="assets/video/jcr-2026-10-03-jds.mp4" type="video/mp4">
+        <p>Your browser can&rsquo;t play this clip.
+        <a href="assets/video/jcr-2026-10-03-jds.mp4">Download it instead</a>.</p>
+      </video>
+      <figcaption class="live-cap">October 3, 2026 &mdash; the quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+    </figure>
+
     <ol class="tracks">
       <li class="track" data-src="assets/audio/emily.mp3">
         <button class="track-btn" type="button" aria-label="Play Emily">
@@ -1136,40 +1151,6 @@ a:focus-visible, button:focus-visible{
 
     <p class="encore" id="encore" aria-live="polite" hidden>That&rsquo;s the whole set.
     If you&rsquo;re still here, <a href="#booking">we should probably talk</a>.</p>
-
-    <figure class="live">
-      <video class="live-video" controls preload="none" playsinline
-             poster="assets/img/poster-video-2026-11-07-jds.webp" width="1280" height="720">
-        <source src="assets/video/jcr-2026-11-07-jds.mp4" type="video/mp4">
-        <p>Your browser can&rsquo;t play this clip.
-        <a href="assets/video/jcr-2026-11-07-jds.mp4">Download it instead</a>.</p>
-      </video>
-      <figcaption class="live-cap">November 7, 2026 &mdash; the piano trio at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
-    </figure>
-
-    <details class="more-clips">
-      <summary>Two more clips from the room</summary>
-      <figure class="live">
-        <video class="live-video" controls preload="none" playsinline
-               data-poster="assets/img/poster-video-2026-11-06-jds.webp" width="1280" height="720">
-          <source src="assets/video/jcr-2026-11-06-jds.mp4" type="video/mp4">
-          <p>Your browser can&rsquo;t play this clip.
-          <a href="assets/video/jcr-2026-11-06-jds.mp4">Download it instead</a>.</p>
-        </video>
-        <figcaption class="live-cap">November 6, 2026 &mdash; the quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
-      </figure>
-      <figure class="live">
-        <video class="live-video" controls preload="none" playsinline
-               data-poster="assets/img/poster-video-2026-10-03-jds.webp" width="1280" height="720">
-          <source src="assets/video/jcr-2026-10-03-jds.mp4" type="video/mp4">
-          <p>Your browser can&rsquo;t play this clip.
-          <a href="assets/video/jcr-2026-10-03-jds.mp4">Download it instead</a>.</p>
-        </video>
-        <figcaption class="live-cap">October 3, 2026 &mdash; the quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
-      </figure>
-    </details>
-
-
   </section>
 
   <!-- ========================= THE CIRCUIT (shows) ========================= -->

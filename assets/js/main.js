@@ -213,18 +213,6 @@
     on('seekto', function (d) { if (current && d.seekTime != null) current.seek(d.seekTime); });
   }
 
-  /* ---- more clips: posters load only when the drawer is opened ---- */
-  var more = document.querySelector('.more-clips');
-  if (more) {
-    more.addEventListener('toggle', function () {
-      if (!more.open) return;
-      Array.prototype.forEach.call(more.querySelectorAll('video[data-poster]'), function (v) {
-        v.poster = v.getAttribute('data-poster');
-        v.removeAttribute('data-poster');
-      });
-    });
-  }
-
   /* ============================================================
      3. SHOWS — read from shows.json, hide anything in the past
      ============================================================ */
