@@ -498,7 +498,7 @@ def test_no_orphan_files():
         'CNAME', 'robots.txt', 'sitemap.xml',
         'favicon.svg', 'favicon.ico', 'apple-touch-icon.png',
         '.gitignore', '.nojekyll', '404.html', 'manifest.webmanifest',
-        'tools/bake_shows.py', 'tools/layout_check.mjs',
+        'tools/bake_shows.py', 'tools/layout_check.mjs', 'tools/audio_check.py',
     }
     body = re.sub(r'<!--.*?-->', '', html, flags=re.S)
     # poster= is here because it was missing: a <video poster="..."> frame got

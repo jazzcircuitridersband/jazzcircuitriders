@@ -34,6 +34,7 @@ manifest.webmanifest    Android home screen
 ```
 tools/bake_shows.py     writes the dates into the page when it publishes
 tools/layout_check.mjs  checks nothing is wider than a phone, in a real browser
+tools/audio_check.py    checks every track plays at the same level
 ```
 
 **Search engines**
@@ -163,9 +164,10 @@ WebP, under 250KB. Process at squoosh.app — runs in your browser, nothing gets
 uploaded. Generate at about 3× the size it'll be shown at.
 
 **Music** → `assets/audio/`
-MP3 at 192kbps, under 15MB. Match loudness across tracks — Audacity: Effect →
-Volume and Compression → Loudness Normalization → −14 LUFS. Filenames must
-match the `data-src` values in `index.html`.
+MP3 at 160kbps or better, under 15MB. Every track at −16 LUFS with peaks below
+−1 dB — Audacity: Effect → Volume and Compression → Loudness Normalization →
+−16 LUFS, then Effect → Limiter at −1.5 dB. The check measures every track and
+refuses one that's off. Filenames must match the `data-src` values in `index.html`.
 
 ---
 

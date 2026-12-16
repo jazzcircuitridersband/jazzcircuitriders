@@ -57,6 +57,14 @@ jobs:
           npx playwright install --with-deps chromium
           node tools/layout_check.mjs
 
+      # Every track at the same listening level. Only runs once
+      # tools/audio_check.py exists.
+      - name: Audio level check
+        if: hashFiles('tools/audio_check.py') != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 tools/audio_check.py
+
       - name: Put the real failure in the summary
         if: failure()
         run: |
