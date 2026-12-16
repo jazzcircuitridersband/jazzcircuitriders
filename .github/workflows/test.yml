@@ -14,6 +14,9 @@ name: Test site
 on:
   pull_request:
     branches: [main]
+    # "edited" covers a pull request whose target changes to main after the
+    # one it was stacked on merges, so it gets checked before you merge it.
+    types: [opened, synchronize, reopened, edited]
   workflow_call:
   workflow_dispatch:
 
