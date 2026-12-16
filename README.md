@@ -132,9 +132,9 @@ previews and with scripts off, not just after the page loads. Passed dates
 drop off the page straight away in a browser, and from the HTML itself at the
 next publish; it republishes every Monday morning on its own to make sure.
 
-**`shows.json` broken?** The site does **not** show an error — it quietly falls
-back to sample dates and looks completely normal. Safe for visitors, easy to
-miss. That's why the automated check exists.
+**`shows.json` broken?** A missing or extra comma fails the check, so the broken
+version never goes live: the site keeps the last dates that worked, and you get
+an email naming the problem.
 
 ---
 
@@ -147,6 +147,14 @@ version that passed. Whoever pushed it gets an email.
 
 **A red X never takes the site down.** It means your change is waiting, not
 lost. Fix the line the failure names and commit again.
+
+What it checks, among other things:
+
+- `shows.json` reads cleanly, every poster exists, and every link starts with `https://`
+- No script is written straight into the page. The page only runs its own
+  `assets/js/main.js`, so a bad link or pasted text can't run as code
+- Nothing is wider than a small phone screen (320px), measured in a real browser
+- The dates can be written into the page, with valid event listings for Google
 
 Click into a failed run and read the failure. It names the problem in plain
 language and, for `shows.json`, says exactly what's wrong with which entry.
@@ -174,6 +182,21 @@ match the `data-src` values in `index.html`.
 - Delete `CNAME` or `.nojekyll`
 - Use `../` in any file path — breaks when served from a subfolder
 - Add `{{` or `{%` anywhere — those can fail the build
+- Add a `<script>` with code inside it to `index.html` — the page blocks it on
+  purpose. Code goes in `assets/js/main.js`
+- Change the two GitHub settings below
+
+---
+
+## Two GitHub settings that must stay this way
+
+**Settings → Pages → Source: GitHub Actions.** This is what makes a red X stop
+a publish. Set back to "Deploy from a branch", the site publishes everything
+again, checked or not.
+
+**Settings → Rules → Rulesets → Protect main.** Stops anyone, or any tool,
+deleting `main` or overwriting its history. Editing, committing and merging
+work exactly as before.
 
 ---
 
@@ -186,10 +209,12 @@ match the `data-src` values in `index.html`.
 ## Backing out
 
 Every change from December 2026 on can be undone from a phone, without
-touching a file. The version before those changes is tagged
-`pre-softrefresh-fixes`.
+touching a file. The version from before those changes is commit `ee71c62`
+(Dec 15, 2026), still in the history.
 
-**Undo one pull request:** open it under **Pull requests → Closed** →
+**Undo one pull request:** the December 2026 changes are pull requests #1
+(publish only when checks pass), #2 (script and link safety) and #3 (dates in
+the page, phone layout). Open one under **Pull requests → Closed** →
 **Revert** → **Create pull request** → **Merge**. The site republishes
 without that change in about two minutes. Each one reverts on its own.
 
