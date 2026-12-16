@@ -23,6 +23,11 @@ def warn(t, m): warns.append(f"{t}: {m}")
 html = open(HTML, encoding='utf-8').read()
 css  = ''.join(re.findall(r'<style>(.*?)</style>', html, re.S))
 js   = ''.join(re.findall(r'<script>(.*?)</script>', html, re.S))
+# The main script lives in its own file so the content security policy can
+# forbid inline script. Every check that reads `js` reads that file too.
+JS_FILE = os.path.join(ROOT, 'assets', 'js', 'main.js')
+if os.path.exists(JS_FILE):
+    js += open(JS_FILE, encoding='utf-8').read()
 body = re.sub(r'<script>.*?</script>', '', re.sub(r'<style>.*?</style>', '', html, flags=re.S), flags=re.S)
 body_no_comments = re.sub(r'<!--.*?-->', '', body, flags=re.S)
 
@@ -421,8 +426,8 @@ def test_shows_posters_exist():
     of the site. The row still renders, so nothing else would catch it."""
     # the renderer hardcodes one width/height for every poster, so every
     # poster file has to actually be that size or the box reserves wrong
-    # the poster markup lives inside <script>, which `body` strips out
-    m = re.search(r's\.poster.{0,400}?width="(\d+)" height="(\d+)"', html, re.S)
+    # the poster markup lives in the script, which `body` strips out
+    m = re.search(r'posterUrl\).{0,400}?width="(\d+)" height="(\d+)"', js, re.S)
     if not m:
         fail('shows', 'could not find the poster width/height in the renderer '
                       '- the size check below is not running')
@@ -592,6 +597,61 @@ def test_shows_no_duplicate_keys():
         json.loads(raw, object_pairs_hook=catch)
     except json.JSONDecodeError:
         pass   # the parse check already reports this
+
+# ------------------------------------------------------ script can't sneak in
+SAFE_URL = re.compile(r'^https://[^\s"\'<>]+$', re.I)
+SAFE_PATH = re.compile(r'^[a-z0-9][\w\-./]*$', re.I)
+
+def url_is_safe(u):
+    """Same rule as safeUrl() in assets/js/main.js: a full https:// link, or a
+    plain path inside this site. Anything else could be javascript:, data:,
+    or a link to somewhere unencrypted."""
+    u = str(u).strip()
+    return bool(SAFE_URL.match(u) or (SAFE_PATH.match(u) and '..' not in u))
+
+def test_shows_urls_safe():
+    """shows.json is edited by hand, from a phone. A javascript: link in it
+    used to go straight into an href and run when tapped. The page now drops
+    such links, and this stops them being published at all."""
+    try:
+        shows = json.load(open(os.path.join(ROOT, 'shows.json'), encoding='utf-8'))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return   # the shows checks above already report these
+    for i, s in enumerate(shows if isinstance(shows, list) else [], 1):
+        if not isinstance(s, dict):
+            continue
+        for key in ('link', 'venueUrl', 'mapUrl', 'poster'):
+            v = s.get(key)
+            if v and not url_is_safe(v):
+                fail('shows', f'entry {i} ({s.get("date", "no date")}): {key} must be a '
+                              f'full https:// link or a file path in the site, got "{str(v)[:60]}"')
+
+def test_content_security_policy():
+    """No CSP meant any script that got into the page would run. The policy
+    only works if every script is a file, so an inline <script> is a failure."""
+    for page in ('index.html', '404.html'):
+        path = os.path.join(ROOT, page)
+        if not os.path.exists(path):
+            continue
+        text = re.sub(r'<!--.*?-->', '', open(path, encoding='utf-8').read(), flags=re.S)
+        m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', text)
+        if not m:
+            fail('csp', f'{page} has no Content-Security-Policy meta tag')
+            continue
+        policy = m.group(1)
+        script_src = re.search(r"script-src ([^;]+)", policy)
+        if not script_src or script_src.group(1).strip() != "'self'":
+            fail('csp', f"{page}: script-src must be exactly 'self'")
+        for bad in ("'unsafe-eval'", '*'):
+            if bad in policy.split():
+                fail('csp', f'{page}: policy contains {bad}')
+        if '<link' in text and text.find('Content-Security-Policy') > text.find('<link'):
+            fail('csp', f'{page}: the policy must come before any <link> so it covers everything')
+        # data blocks (JSON-LD) are not run, so the policy allows them
+        for tag in re.findall(r'<script\b[^>]*>', text):
+            if 'src=' not in tag and 'application/ld+json' not in tag:
+                fail('csp', f'{page}: inline {tag} will be blocked by the policy - move it to a file')
+
 
 if __name__ == '__main__':
     # Every test_* in this file runs, in the order it is written. This used to

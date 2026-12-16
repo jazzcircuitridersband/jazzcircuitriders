@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Content security policy. Scripts only from files on this site, never inline,
+     so text that sneaks into shows.json or the page cannot run as code. Styles
+     stay inline on purpose: a separate CSS file would block the first paint,
+     and CSS cannot run code. test_site.py checks this line is present. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not in the book — Jazz Circuit Riders</title>
 <meta name="robots" content="noindex">
