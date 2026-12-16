@@ -445,6 +445,50 @@ def test_shows_posters_exist():
                           f'declares {want[0]}x{want[1]}')
 
 
+# ------------------------------------------------------- dates without script
+def test_bake():
+    """The publish step writes the dates into the page so they exist without
+    JavaScript. If it can't, the publish fails, so catch that here first.
+    Baked as of the earliest date in shows.json, so every entry is exercised,
+    past ones included."""
+    path = os.path.join(ROOT, 'tools', 'bake_shows.py')
+    if not os.path.exists(path):
+        return
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('bake_shows', path)
+    bake = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bake)
+    try:
+        shows = json.load(open(os.path.join(ROOT, 'shows.json'), encoding='utf-8'))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return
+    shows = [s for s in shows if isinstance(s, dict) and re.match(r'\d{4}-\d{2}-\d{2}$', str(s.get('date')))]
+    if not shows:
+        return
+    first = min(bake.parse_date(s['date']) for s in shows)
+    try:
+        page, rows = bake.bake(html, shows, first)
+    except SystemExit as e:
+        fail('bake', str(e))
+        return
+    if 'Loading dates' in page:
+        fail('bake', 'baked page still says "Loading dates"')
+    m = re.search(r'id="events-ld">(.*?)</script>', page, re.S)
+    if any(bake.event(s) for s in rows):
+        if not m:
+            fail('bake', 'public dates exist but no Event data was written')
+            return
+        try:
+            events = json.loads(m.group(1))['@graph']
+        except (ValueError, KeyError) as e:
+            fail('bake', f'Event data is not valid JSON: {e}')
+            return
+        for ev in events:
+            if ev.get('startDate', '').find('T') == -1:
+                warn('bake', f'{ev.get("name")} on {ev.get("startDate")}: time not understood, '
+                             f'published as date only. Write it like "7:30 PM" or "9:00 - 11:00 PM"')
+
+
 def test_no_orphan_files():
     """Files sitting in the repo that nothing points at. Runs against the real
     checkout in CI, which is the only listing that counts."""
@@ -454,6 +498,7 @@ def test_no_orphan_files():
         'CNAME', 'robots.txt', 'sitemap.xml',
         'favicon.svg', 'favicon.ico', 'apple-touch-icon.png',
         '.gitignore', '.nojekyll', '404.html', 'manifest.webmanifest',
+        'tools/bake_shows.py', 'tools/layout_check.mjs',
     }
     body = re.sub(r'<!--.*?-->', '', html, flags=re.S)
     # poster= is here because it was missing: a <video poster="..."> frame got
@@ -477,7 +522,7 @@ def test_no_orphan_files():
     refs = {r.lstrip('./') for r in refs}
 
     for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames if d not in ('.git', '.github', '__pycache__')]
+        dirnames[:] = [d for d in dirnames if d not in ('.git', '.github', '__pycache__', 'node_modules')]
         for fn in filenames:
             rel = os.path.relpath(os.path.join(dirpath, fn), ROOT).replace(os.sep, '/')
             if rel in expected or rel in refs:

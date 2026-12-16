@@ -29,6 +29,13 @@ apple-touch-icon.png    iOS home screen
 manifest.webmanifest    Android home screen
 ```
 
+**Publishing tools** — run by the checks, never by hand
+
+```
+tools/bake_shows.py     writes the dates into the page when it publishes
+tools/layout_check.mjs  checks nothing is wider than a phone, in a real browser
+```
+
 **Search engines**
 
 ```
@@ -73,7 +80,7 @@ Tap the file → **pencil icon** → edit → **Commit changes**. Works from a p
 
 | Field | What it does |
 |---|---|
-| `time` | Free text. A start, or a range when the finish matters. |
+| `time` | A start, or a range when the finish matters: `"7:30 PM"`, `"9:00 - 11:00 PM"`. Write it like that and Google's event listing gets the right time. |
 | `cover` | Shows beside the time. `"$10 suggested"`, `"No cover"`. |
 | `note` | A line under the city — a guest player, an unusual detail. |
 | `link` | A Facebook event, tickets, anything. |
@@ -117,6 +124,13 @@ deliberate — an empty calendar reads as availability, not inexperience.
 **Audio doesn't load until you press play.** Durations show a dash until then.
 Loading it up front meant 22MB downloaded by every visitor and a page that took
 52 seconds to finish.
+
+**Dates are in the page itself.** When the site publishes, the upcoming dates
+from `shows.json` are written into the HTML, with event listings for Google
+(private events are left out of those). So the dates show up in link
+previews and with scripts off, not just after the page loads. Passed dates
+drop off the page straight away in a browser, and from the HTML itself at the
+next publish; it republishes every Monday morning on its own to make sure.
 
 **`shows.json` broken?** The site does **not** show an error — it quietly falls
 back to sample dates and looks completely normal. Safe for visitors, easy to

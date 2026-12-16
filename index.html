@@ -606,7 +606,7 @@ body{
 .show-sep{ color:var(--steel); opacity:.5; margin:0 .5em; }
 .show{
   display:grid;
-  grid-template-columns:132px 1fr auto;
+  grid-template-columns:132px minmax(0,1fr) auto;
   gap:20px;
   align-items:baseline;
   padding:20px 0;
@@ -784,8 +784,16 @@ body{
 }
 
 @media (max-width: 599px){
-  .show{ grid-template-columns:1fr; gap:6px; }
-  .show-right{ margin-top:6px; }
+  /* minmax(0,1fr), not 1fr: a plain 1fr column is never narrower than its
+     longest unbreakable line, and the time line used to be one. At 320px the
+     Dec 31 row measured 373px and body{overflow-x:hidden} hid the clipping.
+     The time line now wraps between its parts, and a long address wraps too. */
+  .show{ grid-template-columns:minmax(0,1fr); gap:6px; }
+  /* Flex turns each part of the time line (a set, the cover, the link) into
+     its own unbreakable piece, so it wraps between parts, never inside one. */
+  .show-right{ margin-top:6px; display:flex; flex-wrap:wrap; align-items:baseline; }
+  .show-set-break{ flex-basis:100%; }
+  .show-addr{ overflow-wrap:anywhere; }
   .show-poster{ grid-column:1; margin-top:14px; }
   .show-poster img{ width:100%; max-width:340px; }
 }
@@ -1012,6 +1020,9 @@ a:focus-visible, button:focus-visible{
 }
 
 </style>
+<!-- The publish step writes one MusicEvent per upcoming public date here
+     (tools/bake_shows.py). Leave this line where it is. -->
+<!-- events:ld -->
 </head>
 
 <body>
