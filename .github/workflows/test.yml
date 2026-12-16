@@ -1,15 +1,24 @@
 name: Test site
 
-# Runs on every push to main, on pull requests, and on demand from the
-# Actions tab. Uses nothing but Python's standard library, so there are no
-# dependencies to install and nothing to go stale.
+# The gate. One list of checks, used in two places:
+#   - on every pull request, so a change is judged before it merges
+#   - by deploy.yml, which only publishes when every job here is green
+#
+# Actions are pinned to a full commit hash, not a tag. A tag can be moved to
+# point at different code; a hash cannot. The comment says which version it is.
+#
+# Two steps below only run when their script exists (tools/layout_check.mjs,
+# tools/bake_shows.py). They live here, not in the PR that adds those scripts,
+# so any one change can be reverted on its own without editing this file.
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
+  workflow_call:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -18,15 +27,32 @@ jobs:
 
     steps:
       - name: Get the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
 
       - name: Run site tests
         run: python3 test_site.py
+
+      # Measures real layout in a real browser: nothing wider than a 320px
+      # phone screen. Only runs once tools/layout_check.mjs exists.
+      - name: Set up Node for the layout check
+        if: hashFiles('tools/layout_check.mjs') != ''
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '22'
+
+      - name: Layout check at 320px
+        if: hashFiles('tools/layout_check.mjs') != ''
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node tools/layout_check.mjs
 
       - name: Put the real failure in the summary
         if: failure()
@@ -39,6 +65,5 @@ jobs:
           python3 test_site.py 2>&1 | grep -E "FAIL" >> $GITHUB_STEP_SUMMARY || true
           echo '```' >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Each line names the file and the problem. A failure does **not**" >> $GITHUB_STEP_SUMMARY
-          echo "take the site down — the page stays live and this is a warning" >> $GITHUB_STEP_SUMMARY
-          echo "that something on it is wrong." >> $GITHUB_STEP_SUMMARY
+          echo "Nothing was published. The live site is still the last version" >> $GITHUB_STEP_SUMMARY
+          echo "that passed. Fix the line named above and commit again." >> $GITHUB_STEP_SUMMARY

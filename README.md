@@ -1,7 +1,7 @@
 # jazzcircuitriders.com
 
-The band's website. Hosted free on GitHub Pages — every commit goes live in
-about a minute.
+The band's website. Hosted free on GitHub Pages — every commit that passes
+the checks goes live in about two minutes. A commit that fails them doesn't.
 
 **Live:** https://jazzcircuitriders.com
 
@@ -41,7 +41,7 @@ sitemap.xml             update lastmod on real content changes
 CNAME                   the custom domain. Delete it and the site stops working.
 .nojekyll               stops GitHub running the site through Jekyll. Empty on purpose.
 test_site.py            checks the site before it goes out
-.github/workflows/      runs those checks on every commit
+.github/workflows/      runs those checks, and publishes only when they pass
 ```
 
 Everything except the `assets/` folders must stay at the **root**. `robots.txt`,
@@ -123,12 +123,13 @@ miss. That's why the automated check exists.
 
 ## The automated check
 
-Every commit runs `test_site.py` on GitHub's servers. Look at the **Actions**
-tab: green tick means fine, red X means something in that commit would break
-the site, and whoever pushed it gets an email.
+Every commit runs `test_site.py` on GitHub's servers, and the site is only
+published if it passes. Look at the **Actions** tab: green tick means it's
+live, red X means **nothing was published** and the site is still the last
+version that passed. Whoever pushed it gets an email.
 
-**A red X does not take the site down.** Pages deploys regardless — the check
-tells you, it doesn't stop you.
+**A red X never takes the site down.** It means your change is waiting, not
+lost. Fix the line the failure names and commit again.
 
 Click into a failed run and read the failure. It names the problem in plain
 language and, for `shows.json`, says exactly what's wrong with which entry.
@@ -162,3 +163,22 @@ match the `data-src` values in `index.html`.
 ## After any edit
 
 **Open the live site and check.** Thirty seconds now beats a season of wrong dates.
+
+---
+
+## Backing out
+
+Every change from December 2026 on can be undone from a phone, without
+touching a file. The version before those changes is tagged
+`pre-softrefresh-fixes`.
+
+**Undo one pull request:** open it under **Pull requests → Closed** →
+**Revert** → **Create pull request** → **Merge**. The site republishes
+without that change in about two minutes. Each one reverts on its own.
+
+**If publishing itself misbehaves** (nothing goes live, or the Actions tab
+stays red for a reason that isn't your edit): Settings → **Pages** → Source →
+**Deploy from a branch** → `main` / `(root)` → **Save**. The site is back to
+publishing every commit straight from `main`, the way it always did. Then
+revert the pull request that added `deploy.yml`.
+
