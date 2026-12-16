@@ -187,6 +187,9 @@ body{
   opacity:.16; mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
+/* Touch screens: a full-screen blended layer is redrawn on every scroll frame
+   there, which makes scrolling stutter. The grain stays on mouse devices. */
+@media (hover:none) and (pointer:coarse){ .grain{ display:none; } }
 
 .skip{
   position:absolute; left:-9999px; top:0; z-index:50;
@@ -873,7 +876,7 @@ body{
      different height and the roster read as ragged rather than as a set. One
      square box with cover cropping fixes it without recutting a single file.
      object-position is set per player, inline, from the face coordinates the
-     poster generator already uses; a plain centre crop puts Brian's face half
+     poster generator already uses; a plain centre crop puts a face half
      out of frame. */
   width:100%; aspect-ratio:1 / 1; height:auto; display:block;
   object-fit:cover;
