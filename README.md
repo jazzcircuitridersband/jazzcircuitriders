@@ -13,7 +13,7 @@ the checks goes live in about two minutes. A commit that fails them doesn't.
 
 ```
 index.html              the entire site — styles are inside it
-assets/js/main.js       the script. Kept in a file so the page can refuse inline script
+assets/js/main.js       the script
 shows.json              the only file edited routinely
 404.html                shown when a URL doesn't exist
 assets/audio/           MP3s
@@ -92,8 +92,7 @@ Tap the file → **pencil icon** → edit → **Commit changes**. Works from a p
 Rules that matter:
 
 - Keys are **lowercase**. `date` must be `YYYY-MM-DD`.
-- Every link must start with **`https://`**. Anything else (including `http://`)
-  fails the check and isn't published; the page also refuses to turn it into a link.
+- Every link must start with **`https://`**, or the check fails.
 - A `poster` must be a **900 × 900 `.webp`** living in `assets/img/`. The
   page shows it at 300px and enlarges it in place when clicked — it never
   navigates away. The test suite fails the build if the size is wrong or
@@ -122,8 +121,7 @@ Content inside a section can be rearranged freely. Only the id is a promise.
 deliberate — an empty calendar reads as availability, not inexperience.
 
 **Audio doesn't load until you press play.** Durations show a dash until then.
-Loading it up front meant 22MB downloaded by every visitor and a page that took
-52 seconds to finish.
+That keeps the page fast.
 
 **Dates are in the page itself.** When the site publishes, the upcoming dates
 from `shows.json` are written into the HTML, with event listings for Google
@@ -148,13 +146,8 @@ version that passed. Whoever pushed it gets an email.
 **A red X never takes the site down.** It means your change is waiting, not
 lost. Fix the line the failure names and commit again.
 
-What it checks, among other things:
-
-- `shows.json` reads cleanly, every poster exists, and every link starts with `https://`
-- No script is written straight into the page. The page only runs its own
-  `assets/js/main.js`, so a bad link or pasted text can't run as code
-- Nothing is wider than a small phone screen (320px), measured in a real browser
-- The dates can be written into the page, with valid event listings for Google
+It checks the gig list, links, images, layout on small phones and the page
+structure.
 
 Click into a failed run and read the failure. It names the problem in plain
 language and, for `shows.json`, says exactly what's wrong with which entry.
@@ -182,21 +175,7 @@ match the `data-src` values in `index.html`.
 - Delete `CNAME` or `.nojekyll`
 - Use `../` in any file path — breaks when served from a subfolder
 - Add `{{` or `{%` anywhere — those can fail the build
-- Add a `<script>` with code inside it to `index.html` — the page blocks it on
-  purpose. Code goes in `assets/js/main.js`
-- Change the two GitHub settings below
-
----
-
-## Two GitHub settings that must stay this way
-
-**Settings → Pages → Source: GitHub Actions.** This is what makes a red X stop
-a publish. Set back to "Deploy from a branch", the site publishes everything
-again, checked or not.
-
-**Settings → Rules → Rulesets → Protect main.** Stops anyone, or any tool,
-deleting `main` or overwriting its history. Editing, committing and merging
-work exactly as before.
+- Put code inside `index.html` — it goes in `assets/js/main.js`
 
 ---
 
@@ -206,21 +185,8 @@ work exactly as before.
 
 ---
 
-## Backing out
+## Undoing a change
 
-Every change from December 2026 on can be undone from a phone, without
-touching a file. The version from before those changes is commit `ee71c62`
-(Dec 15, 2026), still in the history.
-
-**Undo one pull request:** the December 2026 changes are pull requests #1
-(publish only when checks pass), #2 (script and link safety) and #3 (dates in
-the page, phone layout). Open one under **Pull requests → Closed** →
-**Revert** → **Create pull request** → **Merge**. The site republishes
-without that change in about two minutes. Each one reverts on its own.
-
-**If publishing itself misbehaves** (nothing goes live, or the Actions tab
-stays red for a reason that isn't your edit): Settings → **Pages** → Source →
-**Deploy from a branch** → `main` / `(root)` → **Save**. The site is back to
-publishing every commit straight from `main`, the way it always did. Then
-revert the pull request that added `deploy.yml`.
-
+Open the pull request under **Pull requests → Closed** → **Revert** →
+**Create pull request** → **Merge**. The site republishes without that change
+in about two minutes.
