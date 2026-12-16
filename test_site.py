@@ -499,7 +499,7 @@ def test_no_orphan_files():
         'favicon.svg', 'favicon.ico', 'apple-touch-icon.png',
         '.gitignore', '.nojekyll', '404.html', 'manifest.webmanifest',
         'tools/bake_shows.py', 'tools/layout_check.mjs', 'tools/finish_page.py',
-        'tools/audio_check.py', 'shows-archive.json',
+        'tools/audio_check.py', 'shows-archive.json', 'assets/fonts/OFL.txt',
     }
     body = re.sub(r'<!--.*?-->', '', html, flags=re.S)
     # poster= is here because it was missing: a <video poster="..."> frame got
@@ -578,7 +578,7 @@ def test_image_dimensions():
 def test_audio_not_eager():
     """Creating Audio objects at page load once pulled 22MB of MP3 before
     anyone pressed play. LCP went to 52 seconds. Never again."""
-    m = re.search(r'tracks\.forEach\(function \(track\) \{(.*?)\n  \}\);', js, re.S)
+    m = re.search(r'tracks\.forEach\(function \(track(?:, \w+)?\) \{(.*?)\n  \}\);', js, re.S)
     if not m:
         warn('perf', 'could not locate the track loop to check audio loading')
         return

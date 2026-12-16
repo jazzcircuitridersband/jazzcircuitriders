@@ -17,6 +17,7 @@
 <meta name="description" content="Live jazz from Chelsea, Michigan. Standards with vocals for clubs, restaurants, receptions and private events across southeast Michigan.">
 <link rel="preload" as="image" href="assets/img/trio.webp" fetchpriority="high" media="(min-width: 760px)">
 <link rel="preload" as="image" href="assets/img/trio-small.webp" fetchpriority="high" media="(max-width: 759px)">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/wordmark.woff2" crossorigin>
 <link rel="canonical" href="https://jazzcircuitriders.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jazz Circuit Riders">
@@ -271,7 +272,8 @@ body{
   z-index:0;
   background-color:var(--ink);
   background-repeat:no-repeat;
-  filter:saturate(0);
+  /* The photo files are black and white already. Filtering the element would
+     grey the navy scrim too and leave a line where the banner meets the page. */
   /* Wide screens: fill the frame. Photo is dark up top (curtain) and bright
      below (floor), so the scrim is heaviest where the name sits and at the
      bottom edge, letting the pale floor dissolve into the page. */
@@ -347,8 +349,16 @@ body{
   margin:0 0 26px;
 }
 
+/* The band name only: Sorts Mill Goudy (SIL Open Font License, licence in assets/fonts),
+   cut down to the letters in "Jazz Circuit Riders" so it costs a few KB.
+   Same shape on every device instead of whichever serif each one has. */
+@font-face{
+  font-family:'JCR Wordmark';
+  src:url("assets/fonts/wordmark.woff2") format("woff2");
+  font-display:swap;
+}
 .wordmark{
-  font-family:var(--display);
+  font-family:'JCR Wordmark', var(--display);
   font-weight:400;
   font-size:clamp(3.4rem, 13.5vw, 8.4rem);
   line-height:.84;
@@ -841,35 +851,6 @@ body{
   margin:0 0 26px;
 }
 
-/* Expand markers belong only to rows that actually expand.
-   Every player has a bio now; this stays scoped so a future plain row is safe. */
-details.member > .member-line{
-  cursor:pointer;
-  list-style:none;
-}
-details.member > .member-line::-webkit-details-marker{ display:none; }
-details.member > .member-line::after{
-  content:"+";
-  font-family:var(--mono);
-  font-size:17px;
-  line-height:1;
-  color:var(--brass);
-  flex:0 0 auto;
-  margin-left:14px;
-}
-details.member[open] > .member-line::after{ content:"\2212"; }
-/* REMOVED: details.member[open] .member-name{ color:brass-lit }
-   It painted the h3 brass - the site's LINK colour - while .member-name a
-   below sets cream and wins inside an actual link. The result was exactly
-   backwards: the four names you can click rendered as plain text, and three
-   of the four you cannot rendered as links. Every entry also ships `open`,
-   so the state it was meant to signal never varied. Names are cream now; the
-   four that are links carry the brass underline and go brass on hover. */
-details.member > .member-line:focus-visible{
-  outline:2px solid var(--brass-lit);
-  outline-offset:4px;
-}
-
 .member-detail{
   display:grid;
   grid-template-columns:1fr;
@@ -1116,7 +1097,7 @@ a:focus-visible, button:focus-visible{
           <p class="track-sub">Johnny Mandel</p>
         </div>
         <input class="track-bar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek within Emily">
-        <p class="track-time"><span class="sr-only">Duration </span>&mdash;</p>
+        <p class="track-time"><span class="sr-only">Duration </span>3:24</p>
       </li>
 
       <li class="track" data-src="assets/audio/watch-what-happens.mp3">
@@ -1128,7 +1109,7 @@ a:focus-visible, button:focus-visible{
           <p class="track-sub">Michel Legrand</p>
         </div>
         <input class="track-bar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek within Watch What Happens">
-        <p class="track-time"><span class="sr-only">Duration </span>&mdash;</p>
+        <p class="track-time"><span class="sr-only">Duration </span>4:36</p>
       </li>
 
       <li class="track" data-src="assets/audio/nature-boy.mp3">
@@ -1140,7 +1121,7 @@ a:focus-visible, button:focus-visible{
           <p class="track-sub">eden ahbez</p>
         </div>
         <input class="track-bar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek within Nature Boy">
-        <p class="track-time"><span class="sr-only">Duration </span>&mdash;</p>
+        <p class="track-time"><span class="sr-only">Duration </span>2:08</p>
       </li>
 
       <li class="track" data-src="assets/audio/killer-joe.mp3">
@@ -1152,7 +1133,7 @@ a:focus-visible, button:focus-visible{
           <p class="track-sub">Benny Golson</p>
         </div>
         <input class="track-bar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek within Killer Joe">
-        <p class="track-time"><span class="sr-only">Duration </span>&mdash;</p>
+        <p class="track-time"><span class="sr-only">Duration </span>5:17</p>
       </li>
 
       <li class="track" data-src="assets/audio/billies-bounce.mp3">
@@ -1164,7 +1145,7 @@ a:focus-visible, button:focus-visible{
           <p class="track-sub">Charlie Parker</p>
         </div>
         <input class="track-bar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek within Billie's Bounce">
-        <p class="track-time"><span class="sr-only">Duration </span>&mdash;</p>
+        <p class="track-time"><span class="sr-only">Duration </span>4:07</p>
       </li>
     </ol>
 
@@ -1208,11 +1189,11 @@ a:focus-visible, button:focus-visible{
       <div class="roster-group">
         <h3 class="roster-label">The Trio</h3>
         <p class="roster-note">The constant &mdash; the three who make up the band.</p>
-        <details class="member" open>
-          <summary class="member-line">
+        <div class="member">
+          <div class="member-line">
             <h4 class="member-name">Jed Fritzemeier</h4>
             <span class="member-inst">Double Bass, Bass Guitar, Vocals</span>
-          </summary>
+          </div>
           <div class="member-detail">
             <img src="assets/img/jed.webp" style="object-position:37% 20%" alt="Jed Fritzemeier playing double bass" width="900" height="600" loading="lazy" decoding="async">
             <div class="member-bio">
@@ -1223,12 +1204,12 @@ a:focus-visible, button:focus-visible{
               since &mdash; these days with his son Wes.</p>
             </div>
           </div>
-        </details>
-        <details class="member" open>
-          <summary class="member-line">
+        </div>
+        <div class="member">
+          <div class="member-line">
             <h4 class="member-name">Wes Fritzemeier</h4>
             <span class="member-inst">Tenor Guitar, Drums, Vocals</span>
-          </summary>
+          </div>
           <div class="member-detail">
             <img src="assets/img/wes.webp" style="object-position:48% 26%" alt="Wes Fritzemeier with fiddle and mandolin" width="900" height="600" loading="lazy" decoding="async">
             <div class="member-bio">
@@ -1237,12 +1218,12 @@ a:focus-visible, button:focus-visible{
               the Valiant and the Last Word, and plays with the <a href="https://www.bendanielsband.com/" target="_blank" rel="noopener" aria-label="Ben Daniels Band &ndash; opens in a new tab">Ben Daniels Band</a>, the Screaming Goats, <a href="https://www.facebook.com/pherotones" target="_blank" rel="noopener" aria-label="Pherotones &ndash; opens in a new tab">Pherotones</a> and Yellowhammer.</p>
             </div>
           </div>
-        </details>
-        <details class="member" open>
-          <summary class="member-line">
+        </div>
+        <div class="member">
+          <div class="member-line">
             <h4 class="member-name"><a href="https://www.brianbrillmusic.com/" target="_blank" rel="noopener" aria-label="Brian Brill &ndash; opens in a new tab">Brian Brill</a></h4>
             <span class="member-inst">Piano, Keys</span>
-          </summary>
+          </div>
           <div class="member-detail">
             <img src="assets/img/brian.webp" style="object-position:69% 22%" alt="Brian Brill playing grand piano" width="900" height="600" loading="lazy" decoding="async">
             <div class="member-bio">
@@ -1253,18 +1234,18 @@ a:focus-visible, button:focus-visible{
               records of his own, most recently a 2024 work for choir and orchestra.</p>
             </div>
           </div>
-        </details>
+        </div>
       </div>
 
       <div class="roster-group">
         <h3 class="roster-label">The Stable</h3>
         <p class="roster-note">Players who ride with us. Every one of them is worth
         hiring for your own night &mdash; their other projects are linked below.</p>
-        <details class="member" open>
-          <summary class="member-line">
+        <div class="member">
+          <div class="member-line">
             <h4 class="member-name"><a href="https://rosshuff.com/home" target="_blank" rel="noopener" aria-label="Ross Huff &ndash; opens in a new tab">Ross Huff</a></h4>
             <span class="member-inst">Trumpet, Flugelhorn</span>
-          </summary>
+          </div>
           <div class="member-detail">
             <img src="assets/img/ross.webp" style="object-position:41% 27%" alt="Ross Huff holding a trumpet" width="800" height="1200" loading="lazy" decoding="async">
             <div class="member-bio">
@@ -1279,12 +1260,12 @@ a:focus-visible, button:focus-visible{
               musical director of the beloved <a href="https://theragbirds.com/holidayshow/" target="_blank" rel="noopener" aria-label="Ebird and Friends Holiday Show &ndash; opens in a new tab">Ebird and Friends Holiday Show</a>, which plays the Ark each December.</p>
             </div>
           </div>
-        </details>
-        <details class="member" open>
-          <summary class="member-line">
+        </div>
+        <div class="member">
+          <div class="member-line">
             <h4 class="member-name"><a href="https://www.jonbrowndrums.com/" target="_blank" rel="noopener" aria-label="Jonathan Brown &ndash; opens in a new tab">Jonathan Brown</a></h4>
             <span class="member-inst">Drums, Vibraphone, Percussion</span>
-          </summary>
+          </div>
           <div class="member-detail">
             <img src="assets/img/jonathan.webp" style="object-position:29% 18%" alt="Jonathan Brown playing drums" width="509" height="690" loading="lazy" decoding="async">
             <div class="member-bio">
@@ -1296,13 +1277,13 @@ a:focus-visible, button:focus-visible{
               and leads the <a href="https://www.steinerschool.org/" target="_blank" rel="noopener" aria-label="Rudolf Steiner School of Ann Arbor &ndash; opens in a new tab">Rudolf Steiner School of Ann Arbor</a> Steel Drum Ensemble.</p>
             </div>
           </div>
-        </details>
+        </div>
 
-        <details class="member" open>
-          <summary class="member-line">
+        <div class="member">
+          <div class="member-line">
             <h4 class="member-name"><a href="https://danielhicksmusic.com/" target="_blank" rel="noopener" aria-label="Daniel Hicks &ndash; opens in a new tab">Daniel Hicks</a></h4>
             <span class="member-inst">Piano, Keys</span>
-          </summary>
+          </div>
           <div class="member-detail">
             <img src="assets/img/daniel.webp" style="object-position:44% 30%" alt="Daniel Hicks at a grand piano" width="800" height="1200" loading="lazy" decoding="async">
             <div class="member-bio">
@@ -1318,16 +1299,16 @@ a:focus-visible, button:focus-visible{
               are all in his repertoire.</p>
             </div>
           </div>
-        </details>
+        </div>
 
         <!-- Plain rows, not <details>: no bio yet, so nothing to expand and
              no marker inviting a click that does nothing. They become
              <details> the moment a bio and a photo arrive. -->
-        <details class="member" open>
-          <summary class="member-line">
+        <div class="member">
+          <div class="member-line">
             <h4 class="member-name">Joe Fee</h4>
             <span class="member-inst">Upright Bass, Bass Guitar, Tuba</span>
-          </summary>
+          </div>
           <div class="member-detail">
             <img src="assets/img/joe.webp" style="object-position:39% 30%" alt="Joe Fee playing upright bass" width="500" height="500" loading="lazy" decoding="async">
             <div class="member-bio">
@@ -1339,12 +1320,12 @@ a:focus-visible, button:focus-visible{
               to act or pirouette.</p>
             </div>
           </div>
-        </details>
-        <details class="member" open>
-          <summary class="member-line">
+        </div>
+        <div class="member">
+          <div class="member-line">
             <h4 class="member-name"><a href="http://www.doughornjazz.com/index.html" target="_blank" rel="noopener" aria-label="Doug Horn &ndash; opens in a new tab">Doug Horn</a></h4>
             <span class="member-inst">Alto, Tenor &amp; Soprano Sax, Flute, Piccolo</span>
-          </summary>
+          </div>
           <div class="member-detail">
             <img src="assets/img/doug.webp" style="object-position:58% 18%" alt="Doug Horn playing tenor saxophone" width="800" height="934" loading="lazy" decoding="async">
             <div class="member-bio">
@@ -1357,12 +1338,12 @@ a:focus-visible, button:focus-visible{
               Jazz Festival.</p>
             </div>
           </div>
-        </details>
-        <details class="member" open>
-          <summary class="member-line">
+        </div>
+        <div class="member">
+          <div class="member-line">
             <h4 class="member-name">Tony Viviano</h4>
             <span class="member-inst">Piano, Keys</span>
-          </summary>
+          </div>
           <div class="member-detail">
             <img src="assets/img/tony.webp" style="object-position:60% 30%" alt="Tony Viviano at a grand piano" width="500" height="500" loading="lazy" decoding="async">
             <div class="member-bio">
@@ -1379,7 +1360,7 @@ a:focus-visible, button:focus-visible{
               past and present in the jazz idiom.</p>
             </div>
           </div>
-        </details>
+        </div>
         <div class="member">
           <div class="member-line">
             <h4 class="member-name">Lori Bittle Minnick</h4>
@@ -1412,7 +1393,7 @@ a:focus-visible, button:focus-visible{
     <img class="foot-logo" src="assets/img/logo-sm.webp"
          alt="Jazz Circuit Riders logo: an upright bass with the word Jazz in gold script"
          width="420" height="426" loading="lazy" decoding="async">
-    <!-- REPLACE: link Romina's name once her site is up -->
+    <!-- REPLACE: link this name once the musician's site is up -->
     <p class="foot-dim">Logo by Romina Salas &nbsp;&middot;&nbsp; Photograph by <a href="https://www.staygold.photos/" target="_blank" rel="noopener" aria-label="Coley Kennedy, Stay Gold Photos &ndash; opens in a new tab">Coley Kennedy</a> &nbsp;&middot;&nbsp; &copy; <span id="year">2026</span> Jazz Circuit Riders</p>
   </footer>
 
