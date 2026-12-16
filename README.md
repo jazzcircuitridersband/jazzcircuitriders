@@ -34,13 +34,14 @@ manifest.webmanifest    Android home screen
 ```
 tools/bake_shows.py     writes the dates into the page when it publishes
 tools/layout_check.mjs  checks nothing is wider than a phone, in a real browser
+tools/finish_page.py    keeps years current and leaves working notes out of the published page
 ```
 
 **Search engines**
 
 ```
 robots.txt              tells crawlers what to index
-sitemap.xml             update lastmod on real content changes
+sitemap.xml             dated automatically when the site publishes
 ```
 
 **Machinery — don't delete these**
@@ -129,6 +130,11 @@ from `shows.json` are written into the HTML, with event listings for Google
 previews and with scripts off, not just after the page loads. Passed dates
 drop off the page straight away in a browser, and from the HTML itself at the
 next publish; it republishes every Monday morning on its own to make sure.
+
+**Years in the bios count themselves.** A number like "forty-one years" is
+written as `<span data-since="1985">Forty-one</span>` and is updated to the
+right number every time the site publishes. Use the same pattern for any new
+"years playing" line.
 
 **`shows.json` broken?** A missing or extra comma fails the check, so the broken
 version never goes live: the site keeps the last dates that worked, and you get

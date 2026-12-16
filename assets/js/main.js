@@ -237,7 +237,8 @@
       var poster = '';
       if (posterUrl) {
         var palt = s.posterAlt ||
-          ('Poster for Jazz Circuit Riders at ' + s.venue + ', ' + date);
+          ('Poster for Jazz Circuit Riders at ' + s.venue + ', ' +
+           MONTHS[d.getMonth()] + ' ' + d.getDate());
         poster =
           // The href stays real. JS turns the click into a lightbox; without
           // JS it still opens the poster rather than doing nothing at all.

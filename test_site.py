@@ -56,8 +56,8 @@ def test_structure():
         fail('structure', f"CSS braces unbalanced: {css.count('{')}/{css.count('}')}")
     if len(re.findall(r'<h1', html)) != 1:
         fail('structure', f'expected exactly one <h1>, found {len(re.findall(r"<h1", html))}')
-    for landmark in ['<main>', '<header', '<footer']:
-        if landmark not in html:
+    for landmark in ['<main', '<header', '<footer']:
+        if not re.search(re.escape(landmark) + r'[\s>]', html):
             fail('structure', f'missing landmark {landmark}')
 
 
@@ -498,7 +498,8 @@ def test_no_orphan_files():
         'CNAME', 'robots.txt', 'sitemap.xml',
         'favicon.svg', 'favicon.ico', 'apple-touch-icon.png',
         '.gitignore', '.nojekyll', '404.html', 'manifest.webmanifest',
-        'tools/bake_shows.py', 'tools/layout_check.mjs',
+        'tools/bake_shows.py', 'tools/layout_check.mjs', 'tools/finish_page.py',
+        'shows-archive.json',
     }
     body = re.sub(r'<!--.*?-->', '', html, flags=re.S)
     # poster= is here because it was missing: a <video poster="..."> frame got
@@ -530,7 +531,8 @@ def test_no_orphan_files():
             if fn == '.gitkeep':
                 warn('orphans', f'{rel} — placeholder, folder has real files now')
             else:
-                warn('orphans', f'{rel} — in the repo but nothing references it')
+                fail('orphans', f'{rel} — in the repo but nothing uses it. '
+                                f'Link it from the page or delete it')
 
 
 # ------------------------------------------------- image dimension accuracy

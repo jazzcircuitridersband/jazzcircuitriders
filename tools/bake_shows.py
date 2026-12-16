@@ -94,7 +94,8 @@ def row_html(s):
 
     poster = ''
     if poster_url:
-        palt = s.get('posterAlt') or ('Poster for Jazz Circuit Riders at ' + str(s.get('venue')) + ', ' + date)
+        palt = s.get('posterAlt') or ('Poster for Jazz Circuit Riders at ' + str(s.get('venue')) + ', '
+                                      + MONTHS[d.month - 1] + ' ' + str(d.day))
         poster = ('<a class="show-poster" href="' + esc(poster_url) + '" '
                   'aria-label="' + esc(palt) + ' &ndash; enlarge">'
                   '<img src="' + esc(poster_url) + '" alt="" '
