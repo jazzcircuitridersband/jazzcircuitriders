@@ -286,7 +286,9 @@
         // a string, or an array when there's more than one set
         var times = Object.prototype.toString.call(s.time) === '[object Array]'
           ? s.time : [s.time];
-        bits.push(times.map(esc).join('<span class="show-set-break"></span>'));
+        // House style for ranges: a short dash, no spaces ("5–7 PM").
+        bits.push(times.map(function (t) { return esc(String(t).replace(/\s*[-\u2013\u2014]\s*/g, '\u2013')); })
+                       .join('<span class="show-set-break"></span>'));
       }
       if (s.cover) bits.push('<span class="show-cover">' + esc(s.cover) + '</span>');
       var link = safeUrl(s.link), venueUrl = safeUrl(s.venueUrl),
