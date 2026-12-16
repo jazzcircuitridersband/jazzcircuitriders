@@ -82,7 +82,9 @@ def row_html(s):
     bits = []
     if s.get('time'):
         times = s['time'] if isinstance(s['time'], list) else [s['time']]
-        bits.append('<span class="show-set-break"></span>'.join(esc(t) for t in times))
+        # House style for ranges: a short dash, no spaces ("5–7 PM"). Same as main.js.
+        bits.append('<span class="show-set-break"></span>'.join(
+            esc(re.sub(r'\s*[-\u2013\u2014]\s*', '\u2013', str(t))) for t in times))
     if s.get('cover'):
         bits.append('<span class="show-cover">' + esc(s['cover']) + '</span>')
     link, venue_url = safe_url(s.get('link')), safe_url(s.get('venueUrl'))

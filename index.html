@@ -1003,6 +1003,23 @@ a:focus-visible, button:focus-visible{
   outline-offset:3px;
 }
 
+
+/* One divider between sections: the timeline dot marks each new section, and
+   the list above already ends in a line. */
+.section{ border-top:0; }
+.roster-label{ border-top:0; padding-top:10px; }
+/* Songs: the seek bar already separates the rows. */
+.track{ border-bottom:0; padding:14px 0; }
+.track:last-child{ border-bottom:1px solid rgba(141,160,182,.14); padding-bottom:20px; }
+/* Readable small labels, and gig notes as plain text. */
+.track-sub{ font-size:12.5px; letter-spacing:.06em; }
+.member-inst{ font-size:12.5px; }
+.book-note{ font:15px/1.6 var(--sans); letter-spacing:0; text-transform:none; }
+.show-note{ font-family:var(--sans); font-style:normal; font-size:15px; line-height:1.55; color:#ddd5c6; }
+/* Phones: instruments under the name, so names stay on one line. */
+@media (max-width:560px){
+  .member-line{ flex-direction:column; align-items:flex-start; gap:2px; }
+}
 </style>
 <!-- The publish step writes one MusicEvent per upcoming public date here
      (tools/bake_shows.py). Leave this line where it is. -->
@@ -1067,7 +1084,7 @@ a:focus-visible, button:focus-visible{
         <p>Your browser can&rsquo;t play this clip.
         <a href="assets/video/jcr-2026-11-07-jds.mp4">Download it instead</a>.</p>
       </video>
-      <figcaption class="live-cap">November 7, 2026 &mdash; the piano trio at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+      <figcaption class="live-cap">November 7, 2026: the piano trio at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
     </figure>
 
     <figure class="live">
@@ -1077,7 +1094,7 @@ a:focus-visible, button:focus-visible{
         <p>Your browser can&rsquo;t play this clip.
         <a href="assets/video/jcr-2026-11-06-jds.mp4">Download it instead</a>.</p>
       </video>
-      <figcaption class="live-cap">November 6, 2026 &mdash; the quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+      <figcaption class="live-cap">November 6, 2026: the quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
     </figure>
 
     <figure class="live">
@@ -1087,7 +1104,7 @@ a:focus-visible, button:focus-visible{
         <p>Your browser can&rsquo;t play this clip.
         <a href="assets/video/jcr-2026-10-03-jds.mp4">Download it instead</a>.</p>
       </video>
-      <figcaption class="live-cap">October 3, 2026 &mdash; the quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+      <figcaption class="live-cap">October 3, 2026: the quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
     </figure>
 
     <ol class="tracks">
@@ -1160,7 +1177,7 @@ a:focus-visible, button:focus-visible{
   <section class="section" id="circuit" aria-labelledby="circuit-h">
     <span class="node" data-node aria-hidden="true"></span>
     <h2 class="section-head" id="circuit-h"><span class="section-num">02</span> The Circuit</h2>
-    <p class="section-sub">Where we're riding next.</p>
+    <p class="section-sub">Where we&rsquo;re riding next.</p>
 
     <ol class="shows" id="shows-list">
       <li class="shows-status">Loading dates&hellip;</li>
@@ -1174,24 +1191,22 @@ a:focus-visible, button:focus-visible{
 
     <div class="riders-grid">
       <div class="riders-copy">
-        <p>Ballads, blues and bossa from the standards book &mdash; atmosphere
+        <p>Ballads, blues and bossa from the standards book. Atmosphere
         when a room wants it, something to lean into when it doesn&rsquo;t.
         Tunes people already know, played by people who have spent a long time
         with them.</p>
         <p>We can bring our own PA and we start on time. Everything else is
         jazz.</p>
 
-        <p><strong>We size the band to the night.</strong> Add trumpet or
-        vibraphone when the room calls for a front line. Two of us sing, three
-        when the night calls for it. We play as loud or as quiet as the night
-        needs &mdash; dinner service, a cocktail hour, or a full club set.</p>
+        <p><strong>We size the band to the evening.</strong> Add trumpet or
+        vibraphone when the room wants a front line. Two of us sing, three when the set suits it. We play as loud or as quiet as you need: dinner service, a cocktail hour, or a full club set.</p>
 
         <p>Jazz Circuit Riders is new. The players aren&rsquo;t.</p>
       </div>
 
       <div class="roster-group">
         <h3 class="roster-label">The Trio</h3>
-        <p class="roster-note">The constant &mdash; the three who make up the band.</p>
+        <p class="roster-note">The constant: the three who make up the band.</p>
         <div class="member">
           <div class="member-line">
             <h4 class="member-name">Jed Fritzemeier</h4>
@@ -1243,7 +1258,7 @@ a:focus-visible, button:focus-visible{
       <div class="roster-group">
         <h3 class="roster-label">The Stable</h3>
         <p class="roster-note">Players who ride with us. Every one of them is worth
-        hiring for your own night &mdash; their other projects are linked below.</p>
+        hiring for your own night, and their other projects are linked below.</p>
         <div class="member">
           <div class="member-line">
             <h4 class="member-name"><a href="https://rosshuff.com/home" target="_blank" rel="noopener" aria-label="Ross Huff &ndash; opens in a new tab">Ross Huff</a></h4>
@@ -1316,7 +1331,7 @@ a:focus-visible, button:focus-visible{
             <img src="assets/img/joe.webp" style="object-position:39% 30%" alt="Joe Fee playing upright bass" width="500" height="500" loading="lazy" decoding="async">
             <div class="member-bio">
               <p>Joe Fee has been an active member of the Southeast Michigan
-              music community since the early 2010&rsquo;s, appearing in a wide
+              music community since the early 2010s, appearing in a wide
               variety of ensembles and contexts playing upright bass, bass
               guitar, and tuba. He is a graduate of the <a href="https://smtd.umich.edu/" target="_blank" rel="noopener" aria-label="University of Michigan School of Music, Theatre &amp; Dance &ndash; opens in a new tab">University of Michigan&rsquo;s
               School of Music, Theater, and Dance</a>, but please don&rsquo;t ask him
@@ -1357,14 +1372,15 @@ a:focus-visible, button:focus-visible{
               Tony has opened for The John Pizzarelli Trio, Chick Corea, Herbie
               Mann and Arturo Sandoval. His compositional skills intermix
               classical motifs along with modern acoustic jazz style. Whether
-              it&rsquo;s the &ldquo;Be-Bop&rdquo; styles of the 40&rsquo;s, the
-              swing of the 60&rsquo;s, or the straight-ahead progressiveness of
-              the 90&rsquo;s, listening to Tony you will hear a blend of the
+              it&rsquo;s the bebop styles of the &rsquo;40s, the
+              swing of the &rsquo;60s, or the straight-ahead progressiveness of
+              the &rsquo;90s, listening to Tony you will hear a blend of the
               past and present in the jazz idiom.</p>
             </div>
           </div>
         </div>
-        <div class="member">
+        <!-- Hidden until this entry has a photo and a short bio: remove "hidden" to show it. -->
+        <div class="member" hidden>
           <div class="member-line">
             <h4 class="member-name">Lori Bittle Minnick</h4>
             <span class="member-inst">Vocals</span>
