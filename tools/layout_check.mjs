@@ -36,6 +36,9 @@ for (const f of ['index.html', '404.html', 'shows.json', 'favicon.svg', 'favicon
 cpSync(join(ROOT, 'assets'), join(site, 'assets'), { recursive: true });
 execFileSync('python3', [join(ROOT, 'tools', 'bake_shows.py'), join(site, 'index.html')],
              { stdio: 'inherit' });
+if (existsSync(join(ROOT, 'tools', 'finish_page.py'))) {
+  execFileSync('python3', [join(ROOT, 'tools', 'finish_page.py'), site], { stdio: 'inherit' });
+}
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
   '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml',
@@ -110,9 +113,12 @@ const js = await ctx({ viewport: { width: 390, height: 900 } });
 const p2 = await js.newPage();
 const errors = [];
 p2.on('pageerror', (e) => errors.push(e.message));
-p2.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+const logs = [];
+p2.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); else logs.push(m.text()); });
 await p2.goto(URL_, { waitUntil: 'networkidle' });
 const drawn = await p2.$eval('#shows-list', (el) => el.innerHTML);
+// Proof the script actually ran: it signs the console on load.
+if (!logs.some((t) => t.startsWith('Jazz Circuit Riders'))) fail('the page script did not run');
 if (norm(drawn) !== norm(baked)) {
   const a = norm(baked), b = norm(drawn);
   let i = 0; while (i < a.length && a[i] === b[i]) i++;
