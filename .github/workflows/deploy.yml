@@ -1,0 +1,77 @@
+name: Publish site
+
+# Publishes the site to GitHub Pages, but only after every check in
+# test.yml passes. Red means nothing ships and the live site stays as it was.
+#
+# Requires: Settings > Pages > Source = "GitHub Actions".
+# To undo: set it back to "Deploy from a branch" (main, / root), then revert
+# the pull request that added this file. See README, "Backing out".
+
+on:
+  push:
+    branches: [main]
+  # Weekly republish so dates that have passed drop out of the page itself,
+  # not just out of what JavaScript shows. Mondays 11:00 UTC (6 or 7 AM Michigan).
+  schedule:
+    - cron: '0 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publish at a time. A newer push waits; it never cancels one half done.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  build:
+    name: Assemble what gets published
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # Allow-list, not a copy of everything. The tests, README, tools and
+      # workflows are not part of the website and are not served.
+      - name: Copy the site files
+        run: |
+          mkdir _site
+          for f in index.html 404.html CNAME .nojekyll robots.txt sitemap.xml \
+                   favicon.ico favicon.svg apple-touch-icon.png manifest.webmanifest \
+                   shows.json shows-archive.json; do
+            if [ -e "$f" ]; then cp "$f" _site/; fi
+          done
+          cp -R assets _site/assets
+
+      # Writes the upcoming dates into the published index.html so they exist
+      # without JavaScript. Only runs once tools/bake_shows.py exists.
+      - name: Bake gig dates into the page
+        if: hashFiles('tools/bake_shows.py') != ''
+        run: python3 tools/bake_shows.py _site/index.html
+
+      - name: Package for Pages
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: _site
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
