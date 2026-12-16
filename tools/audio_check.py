@@ -8,7 +8,7 @@ Measures each MP3 in assets/audio with ffmpeg (EBU R128) and fails if a
 track is more than 1 LU from the target, or its true peak is above -1 dBFS,
 which can distort on some phones. Needs ffmpeg; CI installs it.
 """
-import glob, json, os, subprocess, sys
+import glob, json, os, re, subprocess, sys
 
 TARGET, TOLERANCE, PEAK_MAX = -16.0, 1.0, -1.0
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,7 +19,12 @@ def measure(path):
         ['ffmpeg', '-nostats', '-hide_banner', '-i', path,
          '-af', 'loudnorm=I=-16:TP=-1.5:print_format=json', '-f', 'null', '-'],
         capture_output=True, text=True).stderr
-    j = json.loads(out[out.rindex('{'):])
+    # ffmpeg versions differ in what they print after the JSON, so pick the
+    # block that holds the measurement rather than "the last brace".
+    m = re.search(r'\{[^{}]*"input_i"[^{}]*\}', out)
+    if not m:
+        raise SystemExit(f'audio: could not measure {os.path.basename(path)}')
+    j = json.loads(m.group(0))
     return float(j['input_i']), float(j['input_tp'])
 
 
