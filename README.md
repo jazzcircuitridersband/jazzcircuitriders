@@ -149,6 +149,10 @@ Every commit runs `test_site.py` on GitHub's servers, and the site is only
 published if it passes. Look at the **Actions** tab: green tick means it's
 live, red X means **nothing was published** and the site is still the last
 version that passed. Whoever pushed it gets an email.
+Every publish also adds a comment to the issue **Site publish log**: ✅ live
+with a link to open and test, or ❌ failed with where it stopped. GitHub
+emails it and sends it to the GitHub phone app. The Monday refresh only posts
+if it fails.
 
 **A red X never takes the site down.** It means your change is waiting, not
 lost. Fix the line the failure names and commit again.
