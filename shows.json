@@ -89,8 +89,8 @@
     "venue": "Luna Lux Lounge",
     "city": "Jackson, MI",
     "time": [
-      "5 – 7 PM",
-      "8 – 10 PM"
+      "6 – 8 PM",
+      "8:30 – 10:30 PM"
     ],
     "cover": "$99 dinner · $20 show",
     "note": "New Year’s Eve dinner and jazz — prime rib and lobster tail, with Jed Fritzemeier on bass and Daniel Hicks on piano. Two showtimes. Dinner and jazz are $99 per person; show-only tickets are $20. Reserve online, or call Big Guy Catering at 877-257-6366 ext 1.",
@@ -98,7 +98,7 @@
     "address": "128 W Michigan Ave, Jackson, MI 49201",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Luna+Lux+Lounge%2C+128+W+Michigan+Ave%2C+Jackson%2C+MI+49201",
     "poster": "assets/img/poster-2026-12-31.webp",
-    "posterAlt": "Poster: Jazz Circuit Riders at Luna Lux Lounge, Jackson, Michigan. Thursday, December 31, 5 to 7 PM and 8 to 10 PM. Dinner and jazz $99, show only $20. Jed Fritzemeier and Daniel Hicks.",
+    "posterAlt": "Poster: Jazz Circuit Riders at Luna Lux Lounge, Jackson, Michigan. Thursday, December 31, 6 to 8 PM and 8:30 to 10:30 PM. Dinner and jazz $99, show only $20. Jed Fritzemeier and Daniel Hicks.",
     "link": "https://www.lunaluxlounge.com/reservations.html",
     "linkText": "Reserve"
   }

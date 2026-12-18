@@ -810,6 +810,14 @@ body{
   .show-poster{ grid-column:1; margin-top:14px; }
   .show-poster img{ width:100%; max-width:340px; }
 }
+/* Tablets: three columns leave too little room for a long time line
+   (two sets plus cover plus link), so it moves under the venue and wraps
+   between its parts, the same way it does on phones. */
+@media (min-width: 600px) and (max-width: 959px){
+  .show{ grid-template-columns:132px minmax(0,1fr); }
+  .show-right{ grid-column:2; display:flex; flex-wrap:wrap; align-items:baseline; }
+  .show-set-break{ flex-basis:100%; }
+}
 
 /* ---------- The Riders ---------- */
 .riders-grid{
