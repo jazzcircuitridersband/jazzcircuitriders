@@ -161,6 +161,13 @@ language and, for `shows.json`, says exactly what's wrong with which entry.
 
 Run it yourself before committing: `python3 test_site.py`
 
+**Hidden content.** A second, separate check lists anything stored inside
+images, audio, video and PDFs that visitors can't see but can read by
+downloading the file: content credentials, "made by software" marks, GPS
+positions, camera and encoder tags. It only reports, never blocks or changes a
+file. New findings get a yellow note on the pull request and an issue once on
+main. Run it yourself: `python3 tools/hidden_content_check.py`
+
 ---
 
 ## Adding media

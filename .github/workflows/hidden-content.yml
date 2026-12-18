@@ -1,0 +1,83 @@
+name: Hidden content
+
+# Lists anything stored inside the site's images, audio, video and PDFs that a
+# visitor does not see on the page but can read by downloading the file:
+# content credentials (C2PA), "made by software" marks, GPS positions, camera
+# and encoder tags.
+#
+# It only reports. It never changes a file and never blocks a merge or a
+# publish: it is not part of test.yml, so deploy.yml does not wait for it.
+#
+#   - On a pull request: a table in the run summary, plus a yellow note next
+#     to each file that carries something not reviewed before.
+#   - On main: the same table. If a file carries something not reviewed
+#     before, it opens one issue (or adds to the open one), so you get a
+#     GitHub notification.
+#
+# Reviewed findings live in tools/hidden_content_known.json. To mark the
+# current state as reviewed: python3 tools/hidden_content_check.py --record
+#
+# To turn it off: delete this file. Nothing else depends on it.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: List hidden content in media files
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Get the repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Scan
+        id: scan
+        run: |
+          set +e
+          python3 tools/hidden_content_check.py --new-only-exit > report.md
+          code=$?
+          cat report.md
+          if [ "$code" = "3" ]; then echo "new=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          exit $code
+
+      # Main only. Pull requests from outside get a read-only token, and the
+      # summary table is the right place for a change still under review.
+      - name: Raise an alert for new findings
+        if: steps.scan.outputs.new == 'true' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Hidden content found in site files"
+          {
+            echo "A change on main added or changed media files that carry hidden content."
+            echo "Nothing was blocked or changed. Review the list below and decide what to keep."
+            echo
+            echo "Run: $RUN_URL"
+            echo
+            grep -v '^::' report.md
+            echo
+            echo "Once reviewed, record it with \`python3 tools/hidden_content_check.py --record\` and close this issue."
+          } > body.md
+          existing=$(gh api "repos/$REPO/issues?state=open&per_page=100" \
+            --jq ".[] | select(.title == \"$title\" and .pull_request == null) | .number" | head -1)
+          if [ -n "$existing" ]; then
+            gh api "repos/$REPO/issues/$existing/comments" -F body=@body.md > /dev/null
+            echo "Added to issue #$existing"
+          else
+            gh api "repos/$REPO/issues" -f title="$title" -F body=@body.md --jq '.html_url'
+          fi
