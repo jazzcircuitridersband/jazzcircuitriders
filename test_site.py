@@ -500,6 +500,7 @@ def test_no_orphan_files():
         '.gitignore', '.nojekyll', '404.html', 'manifest.webmanifest',
         'tools/bake_shows.py', 'tools/layout_check.mjs', 'tools/finish_page.py',
         'tools/audio_check.py', 'shows-archive.json', 'assets/fonts/OFL.txt',
+        'tools/hidden_content_check.py', 'tools/hidden_content_known.json',
     }
     body = re.sub(r'<!--.*?-->', '', html, flags=re.S)
     # poster= is here because it was missing: a <video poster="..."> frame got
