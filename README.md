@@ -149,6 +149,10 @@ Every commit runs `test_site.py` on GitHub's servers, and the site is only
 published if it passes. Look at the **Actions** tab: green tick means it's
 live, red X means **nothing was published** and the site is still the last
 version that passed. Whoever pushed it gets an email.
+Every publish also adds a comment to the issue **Site publish log**: ✅ live
+with a link to open and test, or ❌ failed with where it stopped. GitHub
+emails it and sends it to the GitHub phone app. The Monday refresh only posts
+if it fails.
 
 **A red X never takes the site down.** It means your change is waiting, not
 lost. Fix the line the failure names and commit again.
@@ -160,6 +164,13 @@ Click into a failed run and read the failure. It names the problem in plain
 language and, for `shows.json`, says exactly what's wrong with which entry.
 
 Run it yourself before committing: `python3 test_site.py`
+
+**Hidden content.** A second, separate check lists anything stored inside
+images, audio, video and PDFs that visitors can't see but can read by
+downloading the file: content credentials, "made by software" marks, GPS
+positions, camera and encoder tags. It only reports, never blocks or changes a
+file. New findings get a yellow note on the pull request and an issue once on
+main. Run it yourself: `python3 tools/hidden_content_check.py`
 
 ---
 

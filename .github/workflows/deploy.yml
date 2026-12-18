@@ -81,3 +81,81 @@ jobs:
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+  # Tells you how each publish went, as a comment on one issue titled
+  # "Site publish log". GitHub turns each comment into an email and a phone
+  # notification. Runs after everything else and can never stop or undo a
+  # publish (continue-on-error). The Monday refresh only reports a failure.
+  # To switch it off: delete this job, or unsubscribe from that issue.
+  notify:
+    name: Tell me how the publish went
+    needs: [test, build, deploy]
+    if: >-
+      always() &&
+      (github.event_name != 'schedule' || needs.deploy.result != 'success')
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      issues: write
+      contents: read
+    steps:
+      - name: Post the result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TEST: ${{ needs.test.result }}
+          BUILD: ${{ needs.build.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+        run: |
+          title="Site publish log"
+          when=$(TZ=America/Detroit date '+%a %b %-d, %-I:%M %p %Z')
+          # First line of the change's description, read from GitHub, never
+          # pasted into the script, so odd characters in it can't run as code.
+          # A merged pull request's first line is "Merge pull request #N from
+          # ..."; its title is the next line with text, so use that instead.
+          msg=$(gh api "repos/$REPO/commits/$SHA" --jq '.commit.message') || msg="(description not found)"
+          change=$(printf '%s\n' "$msg" | head -1)
+          case "$change" in
+            "Merge pull request"*) change="$(printf '%s\n' "$msg" | sed -n '2,$p' | grep -m1 . || true) ($(printf '%s' "$change" | grep -o '#[0-9]*'))" ;;
+          esac
+          site="https://$(gh api "repos/$REPO/contents/CNAME" -H 'Accept: application/vnd.github.raw' 2>/dev/null | head -1 || true)"
+          [ "$site" = "https://" ] && site="(site address not found)"
+          case "$EVENT" in
+            schedule) why="Monday refresh" ;;
+            workflow_dispatch) why="Run by hand" ;;
+            *) why="Change merged" ;;
+          esac
+          if [ "$DEPLOY" = "success" ]; then
+            {
+              echo "✅ **Site is live:** $change"
+              echo
+              echo "$why · $when"
+              echo
+              echo "Open it and test: $site"
+            } > body.md
+          else
+            if [ "$TEST" != "success" ]; then stage="Check the site (a test failed)"
+            elif [ "$BUILD" != "success" ]; then stage="Assemble what gets published"
+            else stage="Publish to GitHub Pages"; fi
+            {
+              echo "❌ **Publish failed. The live site did not change.**"
+              echo
+              echo "Change: $change"
+              echo "Stopped at: $stage"
+              echo "$why · $when"
+              echo
+              echo "Exact error: $RUN_URL"
+            } > body.md
+          fi
+          cat body.md
+          num=$(gh api "repos/$REPO/issues?state=open&per_page=100" \
+            --jq ".[] | select(.title == \"$title\" and .pull_request == null) | .number" | head -1)
+          if [ -z "$num" ]; then
+            num=$(gh api "repos/$REPO/issues" -f title="$title" \
+              -f body="Every publish of the site adds a comment here: ✅ live or ❌ failed. Keep this issue open; closing it starts a new one on the next publish." \
+              --jq '.number')
+          fi
+          gh api "repos/$REPO/issues/$num/comments" -F body=@body.md --jq '.html_url'
