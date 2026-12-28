@@ -347,8 +347,8 @@
   }
 
   /* ---- poster lightbox -------------------------------------------------
-     Delegated off the list, so it works for rows that do not exist yet when
-     this runs. If <dialog> is missing (old Safari), we leave the anchor
+     Opens gig posters from the shows list and flyers from the video captions.
+     Delegated, so it works for rows that do not exist yet when this runs. If <dialog> is missing (old Safari), we leave the anchor
      alone and the poster opens normally - degraded, never dead. */
   (function () {
     var dlg = document.getElementById('lightbox');
@@ -359,28 +359,45 @@
     img.width = 900; img.height = 900;
     img.decoding = 'async';
     dlg.appendChild(img);
+    var ownsEntry = false;   // true while the open picture has a history entry
 
-    list.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a.show-poster') : null;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a.show-poster, a.flyer-link') : null;
       if (!a) return;
       // let cmd/ctrl/shift-click and middle-click do the normal thing
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
       img.src = a.getAttribute('href');
-      img.alt = (a.getAttribute('aria-label') || 'Gig poster')
+      img.alt = (a.getAttribute('aria-label') || a.textContent)
                   .replace(/\s*[-–]\s*enlarge$/i, '');
+      // Safari doesn't focus a link when it is tapped. Do it here, so closing
+      // puts a screen reader back on the link it came from.
+      a.focus({ preventScroll: true });
       dlg.showModal();
+      // A history entry, so the back button or back swipe closes the picture
+      // instead of leaving the page.
+      history.pushState({ lightbox: true }, '');
+      ownsEntry = true;
+    });
+
+    window.addEventListener('popstate', function () {
+      ownsEntry = false;
+      if (dlg.open) dlg.close();
     });
 
     close.addEventListener('click', function () { dlg.close(); });
 
-    // clicking anywhere off the poster closes it, the way people expect
+    // a tap anywhere closes it, the picture included
     dlg.addEventListener('click', function (e) {
-      if (e.target !== img && e.target !== close) dlg.close();
+      if (e.target !== close) dlg.close();
     });
 
     // drop the src on close so a stale poster never flashes on the next open
-    dlg.addEventListener('close', function () { img.removeAttribute('src'); });
+    dlg.addEventListener('close', function () {
+      img.removeAttribute('src');
+      // closed some other way than back: take our history entry off again
+      if (ownsEntry) { ownsEntry = false; history.back(); }
+    });
   }());
 
   // A missing shows.json is obvious and harmless — you'll notice the dates

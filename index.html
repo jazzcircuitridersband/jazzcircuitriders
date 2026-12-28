@@ -458,6 +458,19 @@ body{
   font-size:14px;
   margin:10px 0 0;
 }
+/* Two lines under each clip: the night (opens its flyer), then who played.
+   The underline is a text-decoration, not a border, so the padding that makes
+   each link easy to tap doesn't push the line away from the words. */
+.live-line{ display:block; line-height:28px; }
+.live-cap a, .flyer-link{
+  color:var(--brass-lit);
+  padding-block:5px;
+  text-decoration:underline;
+  text-decoration-color:rgba(201,146,46,.5);
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+}
+.live-cap a:hover{ color:var(--cream); text-decoration-color:var(--cream); }
 .section-sub{
   color:var(--steel);
   font-size:15.5px;
@@ -904,6 +917,7 @@ body{
 .member-bio p{ margin:0 0 12px; font-size:16px; line-height:1.65; max-width:56ch; }
 
 .member{
+  scroll-margin-top:20px;             /* names under the clips jump here */
   padding:14px 0;
   border-bottom:1px solid rgba(141,160,182,.14);
 }
@@ -1100,7 +1114,12 @@ a:focus-visible, button:focus-visible{
         <p>Your browser can&rsquo;t play this clip.
         <a href="assets/video/jcr-2026-12-26-jds.mp4">Download it instead</a>.</p>
       </video>
-      <figcaption class="live-cap">December 26, 2026: the sax trio at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+      <figcaption class="live-cap">
+        <span class="live-line"><a class="flyer-link" href="assets/img/poster-2026-12-26.webp">December 26, 2026 &middot; JD&rsquo;s Stage Bistro<span class="sr-only">, flyer</span></a></span>
+        <span class="live-line">Sax&nbsp;trio&nbsp;&middot; <a href="#rider-doug-horn">Doug&nbsp;Horn</a>&nbsp;&middot;
+          <a href="#rider-tony-viviano">Tony&nbsp;Viviano</a>&nbsp;&middot;
+          <a href="#rider-jed-fritzemeier">Jed&nbsp;Fritzemeier</a></span>
+      </figcaption>
     </figure>
 
     <figure class="live">
@@ -1110,7 +1129,12 @@ a:focus-visible, button:focus-visible{
         <p>Your browser can&rsquo;t play this clip.
         <a href="assets/video/jcr-2026-11-07-jds.mp4">Download it instead</a>.</p>
       </video>
-      <figcaption class="live-cap">November 7, 2026: the piano trio at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+      <figcaption class="live-cap">
+        <span class="live-line"><a class="flyer-link" href="assets/img/poster-2026-11-07.webp">November 7, 2026 &middot; JD&rsquo;s Stage Bistro<span class="sr-only">, flyer</span></a></span>
+        <span class="live-line">Piano&nbsp;trio&nbsp;&middot; <a href="#rider-jed-fritzemeier">Jed&nbsp;Fritzemeier</a>&nbsp;&middot;
+          <a href="#rider-daniel-hicks">Daniel&nbsp;Hicks</a>&nbsp;&middot;
+          <a href="#rider-jonathan-brown">Jonathan&nbsp;Brown</a></span>
+      </figcaption>
     </figure>
 
     <figure class="live">
@@ -1120,7 +1144,13 @@ a:focus-visible, button:focus-visible{
         <p>Your browser can&rsquo;t play this clip.
         <a href="assets/video/jcr-2026-11-06-jds.mp4">Download it instead</a>.</p>
       </video>
-      <figcaption class="live-cap">November 6, 2026: the quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+      <figcaption class="live-cap">
+        <span class="live-line"><a class="flyer-link" href="assets/img/poster-2026-11-06.webp">November 6, 2026 &middot; JD&rsquo;s Stage Bistro<span class="sr-only">, flyer</span></a></span>
+        <span class="live-line">Quartet&nbsp;&middot; <a href="#rider-wes-fritzemeier">Wes&nbsp;Fritzemeier</a>&nbsp;&middot;
+          <a href="#rider-jed-fritzemeier">Jed&nbsp;Fritzemeier</a>&nbsp;&middot;
+          <a href="#rider-daniel-hicks">Daniel&nbsp;Hicks</a>&nbsp;&middot;
+          <a href="#rider-ross-huff">Ross&nbsp;Huff</a></span>
+      </figcaption>
     </figure>
 
     <figure class="live">
@@ -1130,7 +1160,13 @@ a:focus-visible, button:focus-visible{
         <p>Your browser can&rsquo;t play this clip.
         <a href="assets/video/jcr-2026-10-03-jds.mp4">Download it instead</a>.</p>
       </video>
-      <figcaption class="live-cap">October 3, 2026: the quartet at JD&rsquo;s Stage Bistro, Chelsea.</figcaption>
+      <figcaption class="live-cap">
+        <span class="live-line"><a class="flyer-link" href="assets/img/poster-2026-10-03.webp">October 3, 2026 &middot; JD&rsquo;s Stage Bistro<span class="sr-only">, flyer</span></a></span>
+        <span class="live-line">Quartet&nbsp;&middot; <a href="#rider-jed-fritzemeier">Jed&nbsp;Fritzemeier</a>&nbsp;&middot;
+          <a href="#rider-brian-brill">Brian&nbsp;Brill</a>&nbsp;&middot;
+          <a href="#rider-ross-huff">Ross&nbsp;Huff</a>&nbsp;&middot;
+          <a href="#rider-jonathan-brown">Jonathan&nbsp;Brown</a></span>
+      </figcaption>
     </figure>
 
     <ol class="tracks">
@@ -1233,7 +1269,7 @@ a:focus-visible, button:focus-visible{
       <div class="roster-group">
         <h3 class="roster-label">The Trio</h3>
         <p class="roster-note">The constant: the three who make up the band.</p>
-        <div class="member">
+        <div class="member" id="rider-jed-fritzemeier">
           <div class="member-line">
             <h4 class="member-name">Jed Fritzemeier</h4>
             <span class="member-inst">Double Bass, Bass Guitar, Vocals</span>
@@ -1249,7 +1285,7 @@ a:focus-visible, button:focus-visible{
             </div>
           </div>
         </div>
-        <div class="member">
+        <div class="member" id="rider-wes-fritzemeier">
           <div class="member-line">
             <h4 class="member-name">Wes Fritzemeier</h4>
             <span class="member-inst">Tenor Guitar, Drums, Vocals</span>
@@ -1263,7 +1299,7 @@ a:focus-visible, button:focus-visible{
             </div>
           </div>
         </div>
-        <div class="member">
+        <div class="member" id="rider-brian-brill">
           <div class="member-line">
             <h4 class="member-name"><a href="https://www.brianbrillmusic.com/" target="_blank" rel="noopener" aria-label="Brian Brill &ndash; opens in a new tab">Brian Brill</a></h4>
             <span class="member-inst">Piano, Keys</span>
@@ -1285,7 +1321,7 @@ a:focus-visible, button:focus-visible{
         <h3 class="roster-label">The Stable</h3>
         <p class="roster-note">Players who ride with us. Every one of them is worth
         hiring for your own night, and their other projects are linked below.</p>
-        <div class="member">
+        <div class="member" id="rider-ross-huff">
           <div class="member-line">
             <h4 class="member-name"><a href="https://rosshuff.com/home" target="_blank" rel="noopener" aria-label="Ross Huff &ndash; opens in a new tab">Ross Huff</a></h4>
             <span class="member-inst">Trumpet, Flugelhorn</span>
@@ -1305,7 +1341,7 @@ a:focus-visible, button:focus-visible{
             </div>
           </div>
         </div>
-        <div class="member">
+        <div class="member" id="rider-jonathan-brown">
           <div class="member-line">
             <h4 class="member-name"><a href="https://www.jonbrowndrums.com/" target="_blank" rel="noopener" aria-label="Jonathan Brown &ndash; opens in a new tab">Jonathan Brown</a></h4>
             <span class="member-inst">Drums, Vibraphone, Percussion</span>
@@ -1323,7 +1359,7 @@ a:focus-visible, button:focus-visible{
           </div>
         </div>
 
-        <div class="member">
+        <div class="member" id="rider-daniel-hicks">
           <div class="member-line">
             <h4 class="member-name"><a href="https://danielhicksmusic.com/" target="_blank" rel="noopener" aria-label="Daniel Hicks &ndash; opens in a new tab">Daniel Hicks</a></h4>
             <span class="member-inst">Piano, Keys</span>
@@ -1348,7 +1384,7 @@ a:focus-visible, button:focus-visible{
         <!-- Plain rows, not <details>: no bio yet, so nothing to expand and
              no marker inviting a click that does nothing. They become
              <details> the moment a bio and a photo arrive. -->
-        <div class="member">
+        <div class="member" id="rider-joe-fee">
           <div class="member-line">
             <h4 class="member-name">Joe Fee</h4>
             <span class="member-inst">Upright Bass, Bass Guitar, Tuba</span>
@@ -1365,7 +1401,7 @@ a:focus-visible, button:focus-visible{
             </div>
           </div>
         </div>
-        <div class="member">
+        <div class="member" id="rider-doug-horn">
           <div class="member-line">
             <h4 class="member-name"><a href="http://www.doughornjazz.com/index.html" target="_blank" rel="noopener" aria-label="Doug Horn &ndash; opens in a new tab">Doug Horn</a></h4>
             <span class="member-inst">Alto, Tenor &amp; Soprano Sax, Flute, Piccolo</span>
@@ -1383,7 +1419,7 @@ a:focus-visible, button:focus-visible{
             </div>
           </div>
         </div>
-        <div class="member">
+        <div class="member" id="rider-tony-viviano">
           <div class="member-line">
             <h4 class="member-name">Tony Viviano</h4>
             <span class="member-inst">Piano, Keys</span>
