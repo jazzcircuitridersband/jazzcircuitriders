@@ -701,6 +701,41 @@ def test_content_security_policy():
                 fail('csp', f'{page}: inline {tag} will be blocked by the policy - move it to a file')
 
 
+# ------------------------------------------------------ captions under clips
+def test_video_captions():
+    """Each clip's caption links to that night's flyer and to each player's
+    entry. shows.json is the source of truth: right flyer for the date, same
+    players in the same order as the flyer lists them."""
+    import datetime, html as h
+    text = lambda t: h.unescape(re.sub(r'<[^>]+>', '', t)).replace('\xa0', ' ').strip()
+    shows = {s['date']: s for s in json.load(open(os.path.join(ROOT, 'shows.json'), encoding='utf-8'))}
+    riders = {i: text(n) for i, n in re.findall(
+        r'<div class="member" id="([^"]+)">.*?<h4 class="member-name">(.*?)</h4>',
+        body_no_comments, re.S)}
+    for fig in re.findall(r'<figure class="live">(.*?)</figure>', body_no_comments, re.S):
+        clip = re.search(r'src="assets/video/jcr-(\d{4}-\d\d-\d\d)', fig)
+        flyer = re.search(r'<a class="flyer-link" href="([^"]+)">(.*?)</a>', fig, re.S)
+        if not clip or not flyer:
+            fail('captions', 'a clip has no dated file name or no flyer link')
+            continue
+        day = clip.group(1)
+        d = datetime.date.fromisoformat(day)
+        if not text(flyer.group(2)).startswith(f'{d:%B} {d.day}, {d.year} '):
+            fail('captions', f'{day}: the caption shows a different date')
+        show = shows.get(day, {})
+        if flyer.group(1) != show.get('poster'):
+            fail('captions', f'{day}: flyer link is not the poster in shows.json')
+        names = []
+        for rid, label in re.findall(r'<a href="#([^"]+)">(.*?)</a>', fig, re.S):
+            names.append(text(label))
+            if riders.get(rid) != text(label):
+                fail('captions', f'{day}: "{text(label)}" links to #{rid}, which is not their entry')
+        alt = show.get('posterAlt', '')
+        listed = sorted((n for n in riders.values() if n in alt), key=alt.index)
+        if names != listed:
+            fail('captions', f'{day}: caption lists {names}, the flyer lists {listed}')
+
+
 if __name__ == '__main__':
     # Every test_* in this file runs, in the order it is written. This used to
     # be a hand-kept list, which meant a new test could sit here doing nothing

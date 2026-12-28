@@ -347,8 +347,8 @@
   }
 
   /* ---- poster lightbox -------------------------------------------------
-     Delegated off the list, so it works for rows that do not exist yet when
-     this runs. If <dialog> is missing (old Safari), we leave the anchor
+     Opens gig posters from the shows list and flyers from the video captions.
+     Delegated, so it works for rows that do not exist yet when this runs. If <dialog> is missing (old Safari), we leave the anchor
      alone and the poster opens normally - degraded, never dead. */
   (function () {
     var dlg = document.getElementById('lightbox');
@@ -360,14 +360,14 @@
     img.decoding = 'async';
     dlg.appendChild(img);
 
-    list.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a.show-poster') : null;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a.show-poster, a.flyer-link') : null;
       if (!a) return;
       // let cmd/ctrl/shift-click and middle-click do the normal thing
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
       img.src = a.getAttribute('href');
-      img.alt = (a.getAttribute('aria-label') || 'Gig poster')
+      img.alt = (a.getAttribute('aria-label') || a.textContent)
                   .replace(/\s*[-–]\s*enlarge$/i, '');
       dlg.showModal();
     });
