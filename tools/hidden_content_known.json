@@ -84,6 +84,13 @@
       "found": [
         "Video/audio tags"
       ]
+    },
+    {
+      "file": "assets/video/jcr-2026-12-26-jds.mp4",
+      "sha256": "dafb418a6f27db8c6de95c415de4de3105e7da18fddc519e29d2cf747bb988a9",
+      "found": [
+        "Video/audio tags"
+      ]
     }
   ]
 }
