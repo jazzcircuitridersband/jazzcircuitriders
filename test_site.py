@@ -720,9 +720,14 @@ def test_video_captions():
             continue
         day = clip.group(1)
         d = datetime.date.fromisoformat(day)
-        if not text(flyer.group(2)).startswith(f'{d:%B} {d.day}, {d.year} '):
-            fail('captions', f'{day}: the caption shows a different date')
         show = shows.get(day, {})
+        # the city is named only when the gig was outside Chelsea
+        city = show.get('city', '').split(',')[0]
+        want = f"{d:%B} {d.day}, {d.year} \u00b7 {show.get('venue', '')}"
+        want += (f', {city}' if city != 'Chelsea' else '') + ', flyer'
+        got = text(flyer.group(2)).replace('\u2019', "'")
+        if got != want.replace('\u2019', "'"):
+            fail('captions', f'{day}: caption says "{got}", expected "{want}"')
         if flyer.group(1) != show.get('poster'):
             fail('captions', f'{day}: flyer link is not the poster in shows.json')
         names = []
